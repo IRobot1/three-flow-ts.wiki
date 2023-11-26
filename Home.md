@@ -1,5 +1,5 @@
 # Three Flow
 
-Learn
+[Learn](https://github.com/IRobot1/three-flow-ts/wiki/Learn)
 
-Reference
+[Features](https://github.com/IRobot1/three-flow-ts/wiki/Features)
