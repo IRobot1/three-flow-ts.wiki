@@ -1,6 +1,6 @@
-![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/ee6657e5-656f-4597-a383-22f2ad5e7cb1)
-
 The core library is made of four classes; Flow Diagram, Flow Node, Flow Edge and Flow Label.
+
+![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/ee6657e5-656f-4597-a383-22f2ad5e7cb1)
 
 Flow Diagram extends Object3D. Think of a flow diagram as a flat plane in which shapes and lines (nodes and edges) are added.  When the position and orientation of the diagram is changed, the whole diagram is moved and rotated. In VR, this allows diagrams to be placed against a wall or put on the surface of a desk.
 
