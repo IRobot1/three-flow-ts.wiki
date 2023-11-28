@@ -1,4 +1,4 @@
-The following are planned features in no particular order
+The following are planned features in no particular order or priority
 
 ## General
 * new examples to improve the library
