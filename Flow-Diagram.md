@@ -60,6 +60,115 @@
     - `name` (_string_, optional): Name of the font.
   - **Returns**: _Font | undefined_
 
+- **addNode(node: FlowNodeParameters): FlowNode**
+  - **Description**: Adds a new node to the diagram.
+  - **Parameters**: 
+    - `node` (_FlowNodeParameters_): The parameters for the node to be added.
+  - **Returns**: _FlowNode_ - The newly added node.
+  - **Example**:
+    ```javascript
+    const newNode = diagram.addNode({ id: 'node1', label: 'Node 1' });
+    ```
+
+- **addRoute(route: FlowRouteParameters): FlowNode**
+  - **Description**: Adds a new route to the diagram.
+  - **Parameters**: 
+    - `route` (_FlowRouteParameters_): The parameters for the route to be added.
+  - **Returns**: _FlowNode_ - The newly added route.
+  - **Example**:
+    ```javascript
+    const newRoute = diagram.addRoute({ id: 'route1', label: 'Route 1' });
+    ```
+
+- **removeNode(node: FlowNode)**
+  - **Description**: Removes the specified node from the diagram.
+  - **Parameters**: 
+    - `node` (_FlowNode_): The node to be removed.
+  - **Returns**: `void`
+
+- **nextNodeId(): string**
+  - **Description**: Generates the next unique node ID.
+  - **Returns**: _string_ - The next node ID.
+
+- **newNode(): FlowNode**
+  - **Description**: Creates and adds a new node to the diagram.
+  - **Returns**: _FlowNode_ - The newly created node.
+
+- **hasNode(id: string): FlowNode | undefined**
+  - **Description**: Checks if a node with the given ID exists in the diagram.
+  - **Parameters**: 
+    - `id` (_string_): The ID of the node to check.
+  - **Returns**: _FlowNode | undefined_ - The node if found, otherwise undefined.
+
+- **addEdge(edge: FlowEdgeParameters): FlowEdge**
+  - **Description**: Adds a new edge to the diagram.
+  - **Parameters**: 
+    - `edge` (_FlowEdgeParameters_): The parameters for the edge to be added.
+  - **Returns**: _FlowEdge_ - The newly added edge.
+
+- **removeEdge(edge: FlowEdge)**
+  - **Description**: Removes the specified edge from the diagram.
+  - **Parameters**: 
+    - `edge` (_FlowEdge_): The edge to be removed.
+  - **Returns**: `void`
+
+- **nextEdgeId(): string**
+  - **Description**: Generates the next unique edge ID.
+  - **Returns**: _string_ - The next edge ID.
+
+- **hasEdge(id: string): FlowEdge | undefined**
+  - **Description**: Checks if an edge with the given ID exists in the diagram.
+  - **Parameters**: 
+    - `id` (_string_): The ID of the edge to check.
+  - **Returns**: _FlowEdge | undefined_ - The edge if found, otherwise undefined.
+
+- **getMaterial(type: FlowMaterialType, purpose: string, color: number | string): Material**
+  - **Description**: Retrieves a material based on type, purpose, and color.
+  - **Parameters**: 
+    - `type` (_FlowMaterialType_): The type of material (line or geometry).
+    - `purpose` (_string_): The purpose of the material.
+    - `color` (_number | string_): The color of the material.
+  - **Returns**: _Material_ - The retrieved material.
+
+- **createLineMaterial(purpose: string, color: number | string): Material**
+  - **Description**: Creates a new line material based on the purpose and color.
+  - **Parameters**: 
+    - `purpose` (_string_): The purpose of the material.
+    - `color` (_number | string_): The color for the material.
+  - **Returns**: _Material_ - The newly created line material.
+
+- **createMeshMaterial(purpose: string, color: number | string): Material**
+  - **Description**: Creates a new mesh material based on the purpose and color.
+  - **Parameters**: 
+    - `purpose` (_string_): The purpose of the material.
+    - `color` (_number | string_): The color for the material.
+  - **Returns**: _Material_ - The newly created mesh material.
+
+- **createNode(node: FlowNodeParameters): FlowNode**
+  - **Description**: Creates a new `FlowNode` instance based on the provided parameters.
+  - **Parameters**: 
+    - `node` (_FlowNodeParameters_): Parameters for creating the node.
+  - **Returns**: _FlowNode_ - The newly created node.
+
+- **createRoute(route: FlowRouteParameters): FlowNode**
+  - **Description**: Creates a new `FlowRoute` instance based on the provided parameters.
+  - **Parameters**: 
+    - `route` (_FlowRouteParameters_): Parameters for creating the route.
+  - **Returns**: _FlowNode_ - The newly created route.
+
+- **createEdge(edge: FlowEdgeParameters): FlowEdge**
+  - **Description**: Creates a new `FlowEdge` instance based on the provided parameters.
+  - **Parameters**: 
+    - `edge` (_FlowEdgeParameters_): Parameters for creating the edge.
+  - **Returns**: _FlowEdge_ - The newly created edge.
+
+- **createLabel(label: FlowLabelParameters): FlowLabel**
+  - **Description**: Creates a new `FlowLabel` instance based on the provided parameters.
+  - **Parameters**: 
+    - `label` (_FlowLabelParameters_): Parameters for creating the label.
+  - **Returns**: _FlowLabel_ - The newly created label.
+
+
 #### Events
 - **FlowEventType.ACTIVE_CHANGED**
   - **Description**: Fired when the active node changes.
