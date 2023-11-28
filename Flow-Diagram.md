@@ -33,14 +33,14 @@
   - **Description**: Saves the current state of the diagram, including its nodes and edges.
   - **Returns**: _FlowDiagramParameters_
   - **Example**: 
-```javascript
-// Assuming 'diagram' is an instance of FlowDiagram
-const savedDiagramState = diagram.save();
-
-// 'savedDiagramState' now contains the data of the diagram
-// This can be used to persist the diagram state, for example, saving to a file or database
-console.log(savedDiagramState);
-```
+    ```javascript
+    // Assuming 'diagram' is an instance of FlowDiagram
+    const savedDiagramState = diagram.save();
+    
+    // 'savedDiagramState' now contains the data of the diagram
+    // This can be used to persist the diagram state, for example, saving to a file or database
+    console.log(savedDiagramState);
+    ```
 
 - **load(input: FlowDiagramParameters)**
   - **Description**: Loads a diagram from a previously saved state.
