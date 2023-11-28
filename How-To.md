@@ -1,0 +1,82 @@
+# Diagram
+Save a Diagram to a File
+Load a Diagram from a Server
+Change the Diagram Snap to Grid
+Show Snap To Grid Lines
+Show Snap To Grid Dots
+Customize the Materials used by Nodes or Connectors
+Customize the Materials used by Edges
+Share Materials 
+Reuse Geometry
+Add Custom Events to a Diagram
+
+# Nodes
+Change the Size of a Node
+Change the Color of a Node
+Add more Labels to a Node
+Add a Node at Runtime
+Remove a Node at Runtime
+Prevent Movement - Fix a Nodes Position
+Prevent Resizing
+Prevent Scaling
+Hide a Node
+Rotate a Node
+Show a Model in a Node
+Customize a Nodes Appearance
+Remove a Middle Node
+Add Custom Events to a Node
+Expand and Collapse a Node
+Group Nodes Together
+Expand and Collapse a Group
+Detect Node Overlap when Dragging
+
+# Edges
+Change the Line Style of an Edge
+Change the Color or Line Thickness
+Add an Edge at Runtime
+Remove an Edge at Runtime
+Customize an Edges Appearance
+Add a Label at Runtime
+Add Custom Events to an Edge
+Customize Edge Material
+Animate Edge Material
+
+# Arrows
+Change the Size, Color and Shape of an Arrow
+Add Arrows at Runtime
+Remove Arrows at Runtime
+Customize Arrow Appearance
+
+# Connectors
+Change the Size or Color of a Connector
+Add Multiple Connectors at a Location
+Add a Label to a Connector
+Add a Connector at Runtime
+Remove a Connector at Runtime
+Customize a Connectors Appearance
+Limit Number of Connected Edges
+Add Custom Events to a Connector
+Enable/Disable a Connector
+
+# Routes
+Change the Size or Color of a Route
+Add a Route at Runtime
+Remove a Route at Runtime
+Add Custom Events to a Route
+
+# Interaction
+Customize Selection Area for Dragging
+Customize Resize Shape, Color and Size
+Customize Resize Handles
+Customize Scaling Shape, Color and Size
+Customize Scaling Handles
+Select a Node
+Select Multiple Nodes
+Drag Multiple Nodes
+Implement Hover Support
+
+# Layout
+Add a Custom Layout plugin
+
+# Templates
+Create a Flow Template
