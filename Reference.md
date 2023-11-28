@@ -151,6 +151,84 @@ export interface FlowEdgeParameters {
 | fromconnector | connector id/name | undefined |
 | toconnector | connector id/name | undefined |
 
+## Node
+```js
+export type FlowNodeType = 'node' | 'route'
+
+export interface FlowNodeParameters {
+  id?: string;
+  type?: FlowNodeType
+  x?: number;
+  y?: number;
+  z?: number;
+  width?: number;
+  minwidth?: number;
+  maxwidth?: number;
+  height?: number;
+  minheight?: number;
+  maxheight?: number;
+  color?: number | string;
+  label?: FlowLabelParameters;
+  labelanchor?: AnchorType;
+  labeltransform?: FlowTransform;
+  userData?: { [key: string]: any };
+  resizable?: boolean;
+  resizecolor?: number | string;
+  draggable?: boolean;
+  scalable?: boolean;
+  selectable?: boolean;
+  scalecolor?: number | string;
+  scale?: number;
+  minscale?: number;
+  maxscale?: number;
+  hidden?: boolean;
+  connectors?: FlowConnectorParameters[]
+}
+```
+
+| Parameter | Description | Default |
+| -- | -- | -- |
+| id | Unique id.  Assigned to Object3D name | n<total nodes+1> |
+| type | If its a node or a route | node  |
+| x | Horizontal center of node | 0 |
+| y | Vertical center of node | 0 |
+| z | Depth center of node.  Allows positioning node in front or behind other nodes | 0 |
+| width | Width of visual | 1 |
+| minwidth | Minimum width when resizing | Initial width |
+| maxwidth | Maximum width when resizing | Infinity |
+| height | Height of visual | 1 |
+| minheight | Minimum height when resizing | Initial height |
+| maxheight | Maximum width when resizing | Infinity |
+| color | Hex number of color or '#rrggbb' or CSS color name. | white |
+| label | Optional label to in node | undefined |
+| labelanchor | Label location at boundary | center |
+| labeltransform | Label transform to adjust position or rotation | undefined |
+| userData | Assigned to Object3D userData | undefined |
+| resizable | When true, node is resizable.  See min/max width/height | true |
+| resizecolor | Color of resizing handle | black |
+| draggable | When true, node can be dragged around | true |
+| selectable | When true, node is included when Raycasting.  Used for hovering and selecting a node | true |
+| scalable | When true, node can be scaled.  See min/max scale | true |
+| scalecolor | Color of scaling handle | black |
+| scale | Initial scale of node | 1 |
+| minscale | Minimum scale when scaling | Initial scale |
+| maxscale | Maximum scale when scaling | Infinity  |
+| hidden | When true, connector is hidden (visible=false). | false |
+| connectors | Array of connector locations | undefined |
+
+## Route
+```js
+export interface FlowRouteParameters extends FlowNodeParameters {
+  radius?: number
+}
+```
+
+| Parameter | Description | Default |
+| -- | -- | -- |
+| radius | Radius of route shape.  Also sets width and height to this value | 0.1 |
+
+> Resizable and scalable are forced to false
+
 # Classes
 ## Flow Diagram
 
