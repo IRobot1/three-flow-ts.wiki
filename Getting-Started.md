@@ -1,20 +1,7 @@
-### Getting Started with Three-Flow: A Guide
 
 Welcome to the Three-Flow library! This guide will help you get started with integrating Three-Flow into your existing Three.js project to add interactive flow diagrams. Three-Flow leverages the power of Three.js to provide a robust set of classes for building, manipulating, and interacting with flow diagrams.
 
-#### Prerequisites
-- Basic understanding of Three.js
-- Existing Three.js environment
-- Installation of the Three-Flow library
-
-#### Setting Up Your Environment
-To add three-flow to your existing Three.js project, installing it through npm:
-
-```bash
-npm install three-flow
-```
-
-#### Creating a Flow Diagram
+## Creating a Flow Diagram
 1. **Initialize a Flow Diagram**
    - First, create a new instance of `FlowDiagram`. This class represents the flow diagram within your Three.js scene.
 
@@ -70,7 +57,7 @@ flow.addEdge({ from: node4.name, to: '1' })
 ```
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/6e9fe656-4c49-4dae-9dcd-52977c01aade)
 
-3. ** Connectors **
+3. **Connectors**
   - Connectors define points on nodes where edges can connect. Use `FlowConnectors` to manage these connectors, enabling the creation of more organized and visually coherent flow diagrams. Connectors allow for more precise control over where edges attach to nodes, 
 
   ```javascript
@@ -83,7 +70,7 @@ flow.addEdge({ from: node4.name, to: '1' })
   ```
   
 4. **Interactive Features**
-   - To add interactive features like dragging, resizing, and scaling nodes, use the `FlowInteraction` class.
+   - To add interactive features like dragging, resizing, and scaling nodes, create an instance of `FlowInteraction` before adding or loading anything to the diagram.
 
    ```javascript
    import { FlowInteraction } from 'three-flow';
@@ -91,10 +78,3 @@ flow.addEdge({ from: node4.name, to: '1' })
    const flowInteraction = new FlowInteraction(flowDiagram, renderer, camera);
    ```
 
-#### Advanced Features
-- **Customizing Node Appearance**: Leverage the `FlowNode` class to customize nodes with different shapes, colors, and sizes.
-- **Event Handling**: Listen to events on diagram like `FlowEventType.NODE_ADDED` or `FlowEventType.NODE_REMOVED` for custom logic.
-
-#### Next Steps
-- Explore the Three-Flow API for more advanced features and customization options.
-- Check the examples and documentation for more complex use cases and patterns.
