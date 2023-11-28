@@ -1,6 +1,6 @@
 [Flow Diagram](https://github.com/IRobot1/three-flow-ts/wiki/Flow-Diagram)
 
-## Flow Node
+[Flow Node](https://github.com/IRobot1/three-flow-ts/wiki/Flow-Node)
 
 ## Flow Edge
 
