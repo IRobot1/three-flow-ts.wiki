@@ -48,19 +48,19 @@
     - `input` (_FlowDiagramParameters_): The diagram data to load.
   - **Returns**: `void`
   - **Example**: 
-```javascript
-// Assuming 'diagram' is an instance of FlowDiagram
-// And 'diagramData' is the previously saved state of a diagram
-const diagramData = {
-  version: 1,
-  nodes: [{ /* node data */ }],
-  edges: [{ /* edge data */ }]
-};
-
-diagram.load(diagramData);
-
-// The diagram now reflects the state from 'diagramData'
-```
+    ```javascript
+    // Assuming 'diagram' is an instance of FlowDiagram
+    // And 'diagramData' is the previously saved state of a diagram
+    const diagramData = {
+      version: 1,
+      nodes: [{ /* node data */ }],
+      edges: [{ /* edge data */ }]
+    };
+    
+    diagram.load(diagramData);
+    
+    // The diagram now reflects the state from 'diagramData'
+    ```
 
 - **layout(label: any, filter?: (nodeId: string) => boolean)**
   - **Description**: Applies a layout to the diagram, arranging its nodes and edges based on certain criteria or algorithms.
@@ -69,18 +69,18 @@ diagram.load(diagramData);
     - `filter` (_Function_, optional): A function to filter nodes.
   - **Returns**: `void`
   - **Example**: 
-```javascript
-// Assuming 'diagram' is an instance of FlowDiagram
-// Applying a layout to the diagram
-// 'label' can be an object with layout-related properties
-// 'filter' is an optional function to filter nodes based on their IDs
-diagram.layout({ /* label properties */ }, (nodeId) => {
-  // Return true for nodes that should be included in the layout
-  return true; // This example includes all nodes
-});
-
-// After this call, the nodes and edges of the diagram are rearranged according to the specified layout
-```
+    ```javascript
+    // Assuming 'diagram' is an instance of FlowDiagram
+    // Applying a layout to the diagram
+    // 'label' can be an object with layout-related properties
+    // 'filter' is an optional function to filter nodes based on their IDs
+    diagram.layout({ /* label properties */ }, (nodeId) => {
+      // Return true for nodes that should be included in the layout
+      return true; // This example includes all nodes
+    });
+    
+    // After this call, the nodes and edges of the diagram are rearranged according to the specified layout
+    ```
 
 - **getCenter(): Vector3**
   - **Description**: Computes the center of the diagram.
