@@ -1,20 +1,14 @@
 ### Getting Started with Three-Flow: A Guide
 
-Welcome to the Three-Flow library! This guide will help you get started with integrating Three-Flow into your Three.js projects to create interactive flow diagrams. Three-Flow leverages the power of Three.js to provide a robust set of classes for building, manipulating, and interacting with flow diagrams.
+Welcome to the Three-Flow library! This guide will help you get started with integrating Three-Flow into your existing Three.js project to add interactive flow diagrams. Three-Flow leverages the power of Three.js to provide a robust set of classes for building, manipulating, and interacting with flow diagrams.
 
 #### Prerequisites
 - Basic understanding of Three.js
-- Three.js environment set up
+- Existing Three.js environment
 - Installation of the Three-Flow library
 
 #### Setting Up Your Environment
-Before you start, ensure you have Three.js installed in your project. You can include Three.js in your project via a CDN or by installing it through npm:
-
-```bash
-npm install three
-```
-
-Next, install the Three-Flow library:
+To add three-flow to your existing Three.js project, installing it through npm:
 
 ```bash
 npm install three-flow
@@ -77,7 +71,19 @@ flow.addEdge({ v: node4.name, w: '1' })
 ```
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/6e9fe656-4c49-4dae-9dcd-52977c01aade)
 
-3. **Interactive Features**
+3. ** Connectors **
+  - Connectors define interaction points on nodes where edges can connect. Use `FlowConnectors` to create and manage these connectors, enabling the creation of more organized and visually coherent flow diagrams. Connectors allow for more precise control over where edges attach to nodes, 
+
+  ```javascript
+  import { FlowConnectors } from 'three-flow';
+
+  // Assuming 'flowNode' is an instance of FlowNode
+  const flowConnectors = new FlowConnectors(flowDiagram);
+  const connectorParams = [{ id: 'connector1', anchor: 'left', radius: 0.05 }];
+  flowConnectors.addConnectors(flowNode, connectorParams);
+  ```
+  
+4. **Interactive Features**
    - To add interactive features like dragging, resizing, and scaling nodes, use the `FlowInteraction` class.
 
    ```javascript
@@ -86,38 +92,9 @@ flow.addEdge({ v: node4.name, w: '1' })
    const flowInteraction = new FlowInteraction(flowDiagram, renderer, camera);
    ```
 
-#### Rendering the Diagram
-- Integrate the flow diagram into your Three.js rendering loop.
-
 #### Advanced Features
 - **Customizing Node Appearance**: Leverage the `FlowNode` class to customize nodes with different shapes, colors, and sizes.
-- **Dynamic Interaction**: Utilize `FlowInteraction` to handle user interactions dynamically.
 - **Event Handling**: Listen to events like `FlowEventType.NODE_ADDED` or `FlowEventType.NODE_REMOVED` for custom logic.
-
-#### Example Project
-Create a simple flow diagram with two nodes and one connecting edge:
-
-```javascript
-// Setup Three.js scene, camera, and renderer
-// ...
-
-// Initialize the flow diagram
-const flowDiagram = new FlowDiagram();
-scene.add(flowDiagram);
-
-// Add nodes
-const node1 = new FlowNode(flowDiagram, { id: 'node1', color: 'red' });
-const node2 = new FlowNode(flowDiagram, { id: 'node2', color: 'green' });
-flowDiagram.addNode(node1);
-flowDiagram.addNode(node2);
-
-// Connect nodes with an edge
-const edge = new FlowEdge(flowDiagram, { id: 'edge1', from: 'node1', to: 'node2' });
-flowDiagram.addEdge(edge);
-
-// Add interaction
-const flowInteraction = new FlowInteraction(flowDiagram, renderer, camera);
-```
 
 #### Next Steps
 - Explore the Three-Flow API for more advanced features and customization options.
