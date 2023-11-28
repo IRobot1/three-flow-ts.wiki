@@ -1,6 +1,31 @@
 # Diagram
-* Save a Diagram to a File
-* Load a Diagram from a Server
+#### Save a Diagram to a File
+```js
+const flowDiagram = new FlowDiagram()
+scene.add(flowDiagram)
+
+// add nodes, edges and connectors
+
+// use Exporter class in examples to send to browser downloads
+const exporter = new Exporter()
+exporter.saveJSON(flow.save(), 'diagram')
+```
+
+#### Load a Diagram from a Server
+Use Three.js FileLoader
+```js
+const flowDiagram = new FlowDiagram()
+scene.add(flowDiagram)
+
+const fileLoader = new FileLoader();
+fileLoader.load(`assets/diagram.json`, (data) => {
+  const diagram = <FlowDiagramParameters>JSON.parse(<string>data)
+
+  // load diagram into scene
+  flowDiagram.load(diagram)
+});
+
+```
 * Change the Diagram Snap to Grid
 * Show Snap To Grid Lines
 * Show Snap To Grid Dots
