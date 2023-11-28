@@ -6,7 +6,7 @@
 
 [Flow Route](https://github.com/IRobot1/three-flow-ts/wiki/Flow-Route)
 
-## Flow Label
+[Flow Label](https://github.com/IRobot1/three-flow-ts/wiki/Flow-Label)
 
 ## Flow Connectors
 
