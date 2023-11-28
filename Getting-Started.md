@@ -98,9 +98,3 @@ flow.addEdge({ from: node4.name, to: '1' })
 #### Next Steps
 - Explore the Three-Flow API for more advanced features and customization options.
 - Check the examples and documentation for more complex use cases and patterns.
-
-#### Support and Contributions
-- For issues, feature requests, or contributions, please use the GitHub issue tracker associated with the Three-Flow repository.
-
-Get creative and start building your interactive flow diagrams with Three-Flow!
-
