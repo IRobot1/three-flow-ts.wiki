@@ -8,7 +8,7 @@
 
 [Flow Label](https://github.com/IRobot1/three-flow-ts/wiki/Flow-Label)
 
-## Flow Connectors
+[Flow Connectors](https://github.com/IRobot1/three-flow-ts/wiki/Flow-Connectors)
 
 ## Flow Interaction
 
