@@ -1,12 +1,27 @@
-Customize Node 
- - basic width, height, radius color
- - shape
- - connectors
- - materials
+# Diagram
+* Use a Custom Mesh Material
+* Use a Custom Line Material
 
-Customize Edge 
+# Node
+* Customize Node Appearance
 
+# Route
+* Customize Route Appearance
 
-Customize Label
+# Label
+* Customize Label Appearance
 
-Customize Arrow
+# Connector
+* Customize Connector Appearance
+
+# Edge 
+* Customize Edge Appearance
+
+# Arrow
+* Customize Arrow Appearance
+
+# Resize Handle
+* Customize Resize Handle Appearance
+
+# Scale Handle
+* Customize Scale Handle Appearance
