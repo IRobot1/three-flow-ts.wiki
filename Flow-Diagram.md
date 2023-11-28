@@ -221,7 +221,7 @@
     ```
 
 - **createLineMaterial(purpose: string, color: number | string): Material**
-  - **Description**: Creates a new line material based on the purpose and color.
+  - **Description**: Override to create a new line material based on the purpose and color.
   - **Parameters**: 
     - `purpose` (_string_): The purpose of the material.
     - `color` (_number | string_): The color for the material.
@@ -229,6 +229,10 @@
   - **Example**:
     ```javascript
     createLineMaterial(purpose: string, color: number | string): Material {
+      return new CustomLineBasicMaterial({ color });
+    }
+    // or
+    flow.createLineMaterial = (purpose: string, color: number | string): Material => {
       return new CustomLineBasicMaterial({ color });
     }
     ```
@@ -244,6 +248,11 @@
     override createMeshMaterial(purpose: string, color: number | string): Material {
       return new MeshStandardMaterial({ color, opacity: 0.99 });
     }
+    // or
+    flow.createMeshMaterial = (purpose: string, color: number | string): Material => {
+      return new MeshStandardMaterial({ color, opacity: 0.99 });
+    }
+
     ```
 - **createNode(node: MyFlowNodeParameters): FlowNode**
   - **Description**: Creates a new `FlowNode` instance based on the provided parameters.
@@ -255,6 +264,11 @@
     override createNode(node: MyFlowNodeParameters): FlowNode {
       return new MyFlowNode(this, node)
     }
+    // or
+    flow.createNode = (node: MyFlowNodeParameters): FlowNode => {
+      return new MyFlowNode(this, node)
+    }
+
     ```
 - **createRoute(route: FlowRouteParameters): FlowNode**
   - **Description**: Creates a new `FlowRoute` instance based on the provided parameters.
@@ -266,6 +280,11 @@
     override createRoute(route: MyFlowRouteParameters): FlowNode {
       return new MyFlowRoute(this, route)
     }
+    // or
+    flow.createRoute = (route: MyFlowRouteParameters): FlowNode => {
+      return new MyFlowRoute(this, route)
+    }
+
     ```
 - **createEdge(edge: FlowEdgeParameters): FlowEdge**
   - **Description**: Creates a new `FlowEdge` instance based on the provided parameters.
@@ -277,6 +296,11 @@
     override createEdge(edge: MyFlowEdgeParameters): FlowEdge {
       return new MyFlowEdge(this, edge)
     }
+    // or
+    flow.createEdge = (edge: MyFlowEdgeParameters): FlowEdge => {
+      return new MyFlowEdge(this, edge)
+    }
+
     ```
 - **createLabel(label: FlowLabelParameters): FlowLabel**
   - **Description**: Creates a new `FlowLabel` instance based on the provided parameters.
@@ -288,6 +312,12 @@
     override createLabel(label: MyFlowLabelParameters): FlowLabel {
       return new MyFlowLabel(this, label)
     }
+    // or
+    flow.createLabel = (label: MyFlowLabelParameters): FlowLabel => {
+      return new MyFlowLabel(this, label)
+    }
+
+    ```
 
 #### Events
 - **FlowEventType.ACTIVE_CHANGED**
