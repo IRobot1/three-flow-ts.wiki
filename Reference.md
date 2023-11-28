@@ -109,6 +109,7 @@ export interface FlowArrowParameters {
 | scale | Scale of mesh | 1 |
 
 ## Edge
+
 ```js
 export type EdgeLineStyle = 'straight' | 'offset' | 'split' | 'spline'
 
@@ -132,6 +133,7 @@ export interface FlowEdgeParameters {
   toconnector?: string;   // optional connector id on to node
 }
 ```
+
 | Parameter | Description | Default |
 | -- | -- | -- |
 | from | node id | Required |
