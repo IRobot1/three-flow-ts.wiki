@@ -10,6 +10,6 @@
 
 [Flow Connectors](https://github.com/IRobot1/three-flow-ts/wiki/Flow-Connectors)
 
-## Flow Interaction
+[Flow Interaction](https://github.com/IRobot1/three-flow-ts/wiki/Flow-Interaction)
 
 ## Flow Layout
