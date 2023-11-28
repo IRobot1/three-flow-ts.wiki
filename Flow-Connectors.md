@@ -64,5 +64,6 @@
     ```
 
 #### Internal Classes
-[Node Connectors]()
-[Connector Mesh]()
+[Node Connectors](https://github.com/IRobot1/three-flow-ts/wiki/Node-Connectors)
+
+[Connector Mesh](https://github.com/IRobot1/three-flow-ts/wiki/Connector-Mesh)
