@@ -1,5 +1,5 @@
 #### Introduction
-`FlowDiagram` is designed for creating and managing flow diagrams.
+`FlowDiagram` extends Object3D and is designed for creating and managing flow diagrams.
 
 #### Constructors
 - **FlowDiagram(options?: FlowDiagramOptions)**
@@ -22,7 +22,7 @@
 
 - **active**
   - **Type**: `FlowNode | undefined`
-  - **Description**: Gets or sets the active node in the diagram.
+  - **Description**: Gets or sets the active node in the diagram. Fires `FlowEventType.ACTIVE_CHANGED` event
 
 - **gridsize**
   - **Type**: `number`
@@ -86,10 +86,6 @@
   - **Description**: Computes the center of the diagram.
   - **Returns**: _Vector3_
 
-- **dispose()**
-  - **Description**: Disposes of the diagram and its resources.
-  - **Returns**: `void`
-
 - **getFont(name: string = 'default'): Font | undefined**
   - **Description**: Retrieves a font by name.
   - **Parameters**: 
@@ -110,7 +106,7 @@
     ```
 
 - **addNode(node: FlowNodeParameters): FlowNode**
-  - **Description**: Adds a new node to the diagram.
+  - **Description**: Adds a new node to the diagram. Fires `FlowEventType.NODE_ADDED` event
   - **Parameters**: 
     - `node` (_FlowNodeParameters_): The parameters for the node to be added.
   - **Returns**: _FlowNode_ - The newly added node.
@@ -120,7 +116,7 @@
     ```
 
 - **addRoute(route: FlowRouteParameters): FlowNode**
-  - **Description**: Adds a new route to the diagram.
+  - **Description**: Adds a new route to the diagram. Fires `FlowEventType.NODE_ADDED` event
   - **Parameters**: 
     - `route` (_FlowRouteParameters_): The parameters for the route to be added.
   - **Returns**: _FlowNode_ - The newly added route.
@@ -130,7 +126,7 @@
     ```
 
 - **removeNode(node: FlowNode)**
-  - **Description**: Removes the specified node from the diagram.
+  - **Description**: Removes the specified node from the diagram. Fires `FlowEventType.NODE_REMOVED` event
   - **Parameters**: 
     - `node` (_FlowNode_): The node to be removed.
   - **Returns**: `void`
@@ -158,7 +154,7 @@
   - **Returns**: _FlowNode | undefined_ - The node if found, otherwise undefined.
 
 - **addEdge(edge: FlowEdgeParameters): FlowEdge**
-  - **Description**: Adds a new edge to the diagram.
+  - **Description**: Adds a new edge to the diagram. Fires `FlowEventType.EDGE_ADDED` event
   - **Parameters**: 
     - `edge` (_FlowEdgeParameters_): The parameters for the edge to be added.
   - **Returns**: _FlowEdge_ - The newly added edge.
@@ -178,7 +174,7 @@
     ```
 
 - **removeEdge(edge: FlowEdge)**
-  - **Description**: Removes the specified edge from the diagram.
+  - **Description**: Removes the specified edge from the diagram. Fires `FlowEventType.EDGE_REMOVED` event
   - **Parameters**: 
     - `edge` (_FlowEdge_): The edge to be removed.
   - **Returns**: `void`
@@ -220,6 +216,11 @@
     // 'material' is now a LineBasicMaterial or MeshBasicMaterial (based on 'materialType') with green color
     ```
 
+- **dispose()**
+  - **Description**: Disposes of the diagram and its resources. Fires `FlowEventType.DISPOSE` event
+  - **Returns**: `void`
+
+
 - **createLineMaterial(purpose: string, color: number | string): Material**
   - **Description**: Override to create a new line material based on the purpose and color.
   - **Parameters**: 
@@ -228,9 +229,12 @@
   - **Returns**: _Material_ - The newly created line material.
   - **Example**:
     ```javascript
-    createLineMaterial(purpose: string, color: number | string): Material {
-      return new CustomLineBasicMaterial({ color });
+    class CustomFlowDiagram extends FlowDiagram {
+      override createLineMaterial(purpose: string, color: number | string): Material {
+        return new CustomLineBasicMaterial({ color });
+      }   
     }
+
     // or
     flow.createLineMaterial = (purpose: string, color: number | string): Material => {
       return new CustomLineBasicMaterial({ color });
@@ -245,8 +249,10 @@
   - **Returns**: _Material_ - The newly created mesh material.
   - **Example**:
     ```javascript
-    override createMeshMaterial(purpose: string, color: number | string): Material {
-      return new MeshStandardMaterial({ color, opacity: 0.99 });
+    class CustomFlowDiagram extends FlowDiagram {
+      override createMeshMaterial(purpose: string, color: number | string): Material {
+        return new MeshStandardMaterial({ color, opacity: 0.99 });
+      }
     }
     // or
     flow.createMeshMaterial = (purpose: string, color: number | string): Material => {
@@ -261,12 +267,14 @@
   - **Returns**: _FlowNode_ - The newly created node.
   - **Example**:
     ```javascript
-    override createNode(node: MyFlowNodeParameters): FlowNode {
-      return new MyFlowNode(this, node)
+    class CustomFlowDiagram extends FlowDiagram {
+      override createNode(node: CustomFlowNodeParameters): FlowNode {
+        return new CustomFlowNode(this, node)
+      }
     }
     // or
-    flow.createNode = (node: MyFlowNodeParameters): FlowNode => {
-      return new MyFlowNode(this, node)
+    flow.createNode = (node: CustomFlowNodeParameters): FlowNode => {
+      return new CustomFlowNode(this, node)
     }
 
     ```
@@ -277,12 +285,14 @@
   - **Returns**: _FlowNode_ - The newly created route.
   - **Example**:
     ```javascript
-    override createRoute(route: MyFlowRouteParameters): FlowNode {
-      return new MyFlowRoute(this, route)
+    class CustomFlowDiagram extends FlowDiagram {
+      override createRoute(route: CustomFlowRouteParameters): FlowNode {
+        return new CustomFlowRoute(this, route)
+      }
     }
     // or
-    flow.createRoute = (route: MyFlowRouteParameters): FlowNode => {
-      return new MyFlowRoute(this, route)
+    flow.createRoute = (route: CustomFlowRouteParameters): FlowNode => {
+      return new CustomFlowRoute(this, route)
     }
 
     ```
@@ -293,12 +303,14 @@
   - **Returns**: _FlowEdge_ - The newly created edge.
   - **Example**:
     ```javascript
-    override createEdge(edge: MyFlowEdgeParameters): FlowEdge {
-      return new MyFlowEdge(this, edge)
+    class CustomFlowDiagram extends FlowDiagram {
+      override createEdge(edge: CustomFlowEdgeParameters): FlowEdge {
+        return new CustomFlowEdge(this, edge)
+      }
     }
     // or
-    flow.createEdge = (edge: MyFlowEdgeParameters): FlowEdge => {
-      return new MyFlowEdge(this, edge)
+    flow.createEdge = (edge: CustomFlowEdgeParameters): FlowEdge => {
+      return new CustomFlowEdge(this, edge)
     }
 
     ```
@@ -309,12 +321,14 @@
   - **Returns**: _FlowLabel_ - The newly created label.
   - **Example**:
     ```javascript
-    override createLabel(label: MyFlowLabelParameters): FlowLabel {
-      return new MyFlowLabel(this, label)
+    class CustomFlowDiagram extends FlowDiagram {
+      override createLabel(label: CustomFlowLabelParameters): FlowLabel {
+        return new CustomFlowLabel(this, label)
+      }
     }
     // or
-    flow.createLabel = (label: MyFlowLabelParameters): FlowLabel => {
-      return new MyFlowLabel(this, label)
+    flow.createLabel = (label: CustomFlowLabelParameters): FlowLabel => {
+      return new CustomFlowLabel(this, label)
     }
 
     ```
