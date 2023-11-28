@@ -84,6 +84,71 @@ export interface FlowConnectorParameters {
 | height | Height of shape | radius*2 |
 | hidden | When true, connector is hidden (visible=false). | false |
 
+## Arrow
+
+```js
+export type ArrowStyle = 'default'
+
+export interface FlowArrowParameters {
+  width?: number;
+  height?: number;
+  indent?: number;
+
+  color?: number | string;
+  arrowstyle?: ArrowStyle;
+  scale?: number;
+}
+```
+| Parameter | Description | Default |
+| -- | -- | -- |
+| width | Width of arrow wings | 0.15 |
+| height | Length of arrow | 0.3 |
+| indent | Indent of arrow head | 0.05 |
+| color | Hex number of color or '#rrggbb' or CSS color name. | black |
+| arrowstyle | Style of arrow.  Useful when overriding | default |
+| scale | Scale of mesh | 1 |
+
+## Edge
+```js
+export type EdgeLineStyle = 'straight' | 'offset' | 'split' | 'spline'
+
+export interface FlowEdgeParameters {
+  from: string; // from node id
+  to: string; // to node id
+  id?: string;
+
+  points?: Array<{ x: number, y: number }>  // dagre layout positions of line segments
+
+  color?: number | string;
+  linestyle?: EdgeLineStyle;
+  lineoffset?: number; // offset from connector to start bending line (when linestyle is offset or spline)
+  divisions?: number;
+  thickness?: number;
+  toarrow?: FlowArrowParameters;
+  fromarrow?: FlowArrowParameters;
+  userData?: { [key: string]: any };
+
+  fromconnector?: string; // optional connector id on from node
+  toconnector?: string;   // optional connector id on to node
+}
+```
+| Parameter | Description | Default |
+| -- | -- | -- |
+| from | node id | Required |
+| to | node id | Required |
+| id | Unique id.  Assigned to Object3D name | e<total edges+1> |
+| points | Dagre layout positions | undefined |
+| color | Hex number of color or '#rrggbb' or CSS color name. | white |
+| linestyle | Style of line | spline |
+| lineoffset | When offset or spline, length of small line segment from connector | 0.2 |
+| divisions | When spline, smooth straight line amount | 20 |
+| thickness | For tube geometry, thickness of tube | 0.01 |
+| toarrow | Optional to arrow parameters | undefined |
+| fromarrow | Optional from arrow parameters | undefined |
+| userData | Assigned to Object3D userData | undefined |
+| fromconnector | connector id/name | undefined |
+| toconnector | connector id/name | undefined |
+
 # Classes
 ## Flow Diagram
 
