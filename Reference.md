@@ -35,6 +35,55 @@ export interface FlowLabelParameters {
 | wrapwidth | When using Troika label, width of text before it wraps. | Infinity |
 | textalign | When using Troika label, text is left, right or centered.  Use justify to space across wrapwidth. | left |
 
+## Transform
+
+```js
+export interface FlowTransform {
+  translate?: { x?: number, y?: number, z?: number }
+  rotate?: { x?: number, y?: number, z?: number }
+}
+```
+| Parameter | Description | Default |
+| -- | -- | -- |
+| translate | x, y and z translation |
+| rotate | x, y and z rotation |
+
+## Connector
+
+```js
+export type AnchorType = 'left' | 'right' | 'top' | 'bottom' | 'center'
+export interface FlowConnectorParameters {
+  id: string;
+  anchor?: AnchorType; // default is left
+  index?: number; // order when there are multiple
+  userData?: { [key: string]: any };
+  label?: FlowLabelParameters
+  labeloffset?: number // default is 1.5 times size of geometry
+  transform?: FlowTransform; // adjust position and rotation
+  shape?: string // allow each connector to have custom shape
+  color?: number | string
+  radius?: number // shape radius
+  width?: number  // if shape has specific width, otherwise radius*2
+  height?: number // if shape has specific height, otherwise radius*2
+  hidden?: boolean
+}
+```
+| Parameter | Description | Default |
+| -- | -- | -- |
+| id | Unique id for the connector.  Assigned to Object3D name | Required |
+| anchor | Anchor location at boundary of node shape | left |
+| index | Order for multiple connectors at same anchor location | 0 |
+| userData | Assigned to Object3D userData | undefined |
+| label | Optional label to show next to connector | undefined |
+| labeloffset | Label offset from connector shape | 1.5 | 
+| transform | Optional transform connector shape | undefined |
+| shape | Shape name to identify type of connector | circle |
+| color | Hex number of color or '#rrggbb' or CSS color name. | black |
+| radius | Radius of shape | 0.1 |
+| width | Width of shape | radius*2 |
+| height | Height of shape | radius*2 |
+| hidden | When true, connector is hidden (visible=false). | false |
+
 # Classes
 ## Flow Diagram
 
