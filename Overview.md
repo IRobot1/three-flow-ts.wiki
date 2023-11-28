@@ -45,4 +45,4 @@ Layout is another extension to the core library.  Manually positioning nodes in 
 ## Reference
 See the [Reference](https://github.com/IRobot1/three-flow-ts/wiki/Reference) section to learn more about the full capabilities of each three-flow class.
 
-See [Events]() for more details about the three sources of events.
+See the [Events](https://github.com/IRobot1/three-flow-ts/wiki/Events) section for more details about the three sources of events.
