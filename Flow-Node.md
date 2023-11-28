@@ -40,7 +40,7 @@
   - **Type**: `boolean`
   - **Description**: Gets or sets the visibility of the node. Fires `FlowEventType.HIDDEN_CHANGED` event
 
-#### Methods
+#### Public Methods
 
 - **getConnector(id?: string): Object3D**
   - **Description**: Retrieves a connector object for this node. This can be used for linking nodes with edges.
@@ -52,6 +52,7 @@
     const connector = flowNode.getConnector('connectorId');
     ```
 
+#### Override Methods
 - **createGeometry(parameters: FlowNodeParameters): BufferGeometry**
   - **Description**: Creates the geometry for the node. This method can be overridden to customize the node's shape.
   - **Parameters**: 
