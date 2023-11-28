@@ -1,3 +1,50 @@
+# Raycaster Events
+```js
+export const InteractiveEventType = {
+  POINTERMOVE: 'pointermove',
+  POINTERDOWN: 'pointerdown',
+  POINTERUP: 'pointerup',
+  CLICK: 'click',
+}
+```
+
+| Event | Purpose |
+| -- | -- | -- |
+| InteractiveEventType.POINTERMOVE | Fired when the mouse, pointer or VR controller moves | 
+| InteractiveEventType.POINTERDOWN| Fired when the mouse, pointer or VR controller button is pressed | 
+| InteractiveEventType.POINTERUP| Fired when the mouse, pointer or VR controller button is released | 
+| InteractiveEventType.CLICK| Fired when the mouse, pointer or VR controller button is pressed | 
+
+All events include position as Vector3 and data as [Raycaster intersect result](https://threejs.org/docs/index.html?q=ray#api/en/core/Raycaster.intersectObject)
+
+
+# Simulated Events
+```js
+export const InteractiveEventType = {
+  POINTERENTER: 'pointerenter',
+  POINTERLEAVE: 'pointerleave',
+  POINTERMISSED: 'pointermissed',
+  DRAGSTART: 'dragstart',
+  DRAG: 'drag',
+  DRAGEND: 'dragend',
+}
+```
+
+| Event | Purpose | Data |
+| -- | -- | -- |
+| InteractiveEventType.POINTERENTER | Fired when the mouse, pointer or VR controller overlaps a Mesh | 1 |
+| InteractiveEventType.POINTERLEAVE | Fired when the mouse, pointer or VR controller stops overlapping a Mesh | 1 |
+| InteractiveEventType.POINTERMISSED | Fired when the mouse, pointer or VR controller clicks on empty space.  Event is sent to every selectable object | 2 |
+| InteractiveEventType.DRAGSTART | Fired when the mouse, pointer or VR controller pointer is down and starts moving | 1 |
+| InteractiveEventType.DRAG | Fired when the mouse, pointer or VR controller is continues moving while pointer is down | 3 |
+| InteractiveEventType.DRAGEND | Fired when the mouse, pointer or VR controller pointer is up | 3 |
+
+1. Events include position as Vector3 and data as [Raycaster intersect result](https://threejs.org/docs/index.html?q=ray#api/en/core/Raycaster.intersectObject)
+2. No additional event data
+3. Event includes only position as Vector 3
+
+# Flow Events
+
 ```js
 export const FlowEventType = {
   DISPOSE: 'dispose',
