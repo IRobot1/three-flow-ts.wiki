@@ -1,6 +1,8 @@
 The following are planned features in no particular order or priority
 
 ## General
+* improve documentation and add more How-To's
+* more examples and templates
 * new examples to improve the library
 * feature comparison with react-flow
 * lil-gui for all classes and properties
