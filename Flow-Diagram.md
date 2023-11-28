@@ -134,6 +134,14 @@
   - **Parameters**: 
     - `node` (_FlowNode_): The node to be removed.
   - **Returns**: `void`
+  - **Example**:
+    ```javascript
+    // Assuming 'diagram' is an instance of FlowDiagram
+    // And 'nodeToRemove' is a FlowNode instance that you want to remove
+    diagram.removeNode(nodeToRemove);
+    
+    // The node is now removed from the diagram
+    ```
 
 - **nextNodeId(): string**
   - **Description**: Generates the next unique node ID.
@@ -154,12 +162,34 @@
   - **Parameters**: 
     - `edge` (_FlowEdgeParameters_): The parameters for the edge to be added.
   - **Returns**: _FlowEdge_ - The newly added edge.
+  - **Example**:
+    ```javascript
+    // Assuming 'diagram' is an instance of FlowDiagram
+    const newEdgeParameters = {
+        id: 'edge1',
+        from: 'node1',
+        to: 'node2',
+        color: 0xff0000
+    };
+    
+    const newEdge = diagram.addEdge(newEdgeParameters);
+    
+    // A new edge has been added to the diagram
+    ```
 
 - **removeEdge(edge: FlowEdge)**
   - **Description**: Removes the specified edge from the diagram.
   - **Parameters**: 
     - `edge` (_FlowEdge_): The edge to be removed.
   - **Returns**: `void`
+  - **Example**:
+    ```javascript
+    // Assuming 'diagram' is an instance of FlowDiagram
+    // And 'edgeToRemove' is a FlowEdge instance that you want to remove
+    diagram.removeEdge(edgeToRemove);
+    
+    // The edge is now removed from the diagram
+    ```
 
 - **nextEdgeId(): string**
   - **Description**: Generates the next unique edge ID.
@@ -178,6 +208,17 @@
     - `purpose` (_string_): The purpose of the material.
     - `color` (_number | string_): The color of the material.
   - **Returns**: _Material_ - The retrieved material.
+  - **Example**:
+    ```javascript
+    // Assuming 'diagram' is an instance of FlowDiagram
+    const materialType = 'line'; // or 'geometry'
+    const purpose = 'highlight';
+    const color = 0x00ff00; // Green color
+    
+    const material = diagram.getMaterial(materialType, purpose, color);
+    
+    // 'material' is now a LineBasicMaterial or MeshBasicMaterial (based on 'materialType') with green color
+    ```
 
 - **createLineMaterial(purpose: string, color: number | string): Material**
   - **Description**: Creates a new line material based on the purpose and color.
@@ -185,6 +226,12 @@
     - `purpose` (_string_): The purpose of the material.
     - `color` (_number | string_): The color for the material.
   - **Returns**: _Material_ - The newly created line material.
+  - **Example**:
+    ```javascript
+    createLineMaterial(purpose: string, color: number | string): Material {
+      return new CustomLineBasicMaterial({ color });
+    }
+    ```
 
 - **createMeshMaterial(purpose: string, color: number | string): Material**
   - **Description**: Creates a new mesh material based on the purpose and color.
@@ -192,31 +239,55 @@
     - `purpose` (_string_): The purpose of the material.
     - `color` (_number | string_): The color for the material.
   - **Returns**: _Material_ - The newly created mesh material.
-
-- **createNode(node: FlowNodeParameters): FlowNode**
+  - **Example**:
+    ```javascript
+    override createMeshMaterial(purpose: string, color: number | string): Material {
+      return new MeshStandardMaterial({ color, opacity: 0.99 });
+    }
+    ```
+- **createNode(node: MyFlowNodeParameters): FlowNode**
   - **Description**: Creates a new `FlowNode` instance based on the provided parameters.
   - **Parameters**: 
     - `node` (_FlowNodeParameters_): Parameters for creating the node.
   - **Returns**: _FlowNode_ - The newly created node.
-
+  - **Example**:
+    ```javascript
+    override createNode(node: MyFlowNodeParameters): FlowNode {
+      return new MyFlowNode(this, node)
+    }
+    ```
 - **createRoute(route: FlowRouteParameters): FlowNode**
   - **Description**: Creates a new `FlowRoute` instance based on the provided parameters.
   - **Parameters**: 
     - `route` (_FlowRouteParameters_): Parameters for creating the route.
   - **Returns**: _FlowNode_ - The newly created route.
-
+  - **Example**:
+    ```javascript
+    override createRoute(route: MyFlowRouteParameters): FlowNode {
+      return new MyFlowRoute(this, route)
+    }
+    ```
 - **createEdge(edge: FlowEdgeParameters): FlowEdge**
   - **Description**: Creates a new `FlowEdge` instance based on the provided parameters.
   - **Parameters**: 
     - `edge` (_FlowEdgeParameters_): Parameters for creating the edge.
   - **Returns**: _FlowEdge_ - The newly created edge.
-
+  - **Example**:
+    ```javascript
+    override createEdge(edge: MyFlowEdgeParameters): FlowEdge {
+      return new MyFlowEdge(this, edge)
+    }
+    ```
 - **createLabel(label: FlowLabelParameters): FlowLabel**
   - **Description**: Creates a new `FlowLabel` instance based on the provided parameters.
   - **Parameters**: 
     - `label` (_FlowLabelParameters_): Parameters for creating the label.
   - **Returns**: _FlowLabel_ - The newly created label.
-
+  - **Example**:
+    ```javascript
+    override createLabel(label: MyFlowLabelParameters): FlowLabel {
+      return new MyFlowLabel(this, label)
+    }
 
 #### Events
 - **FlowEventType.ACTIVE_CHANGED**
