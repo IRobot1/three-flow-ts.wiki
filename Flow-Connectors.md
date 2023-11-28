@@ -62,3 +62,7 @@
       return new CircleGeometry(parameters.radius)
     }
     ```
+
+## Internal Classes
+[Node Connectors]()
+[Connector Mesh]()
