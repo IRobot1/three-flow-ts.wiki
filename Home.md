@@ -1,4 +1,4 @@
-[Overview](https://github.com/IRobot1/three-flow-ts/wiki/Overview)
+[Overview](https://github.com/IRobot1/three-flow-ts/wiki/Overview) - understand the big picture
 
 [Getting Start](https://github.com/IRobot1/three-flow-ts/wiki/Getting-Started)
 
