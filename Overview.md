@@ -1,4 +1,4 @@
-The core library is made of five classes; Flow Diagram, Flow Node, Flow Edge, Flow Route and Flow Label.
+The core library is made of five classes; Flow Diagram, Flow Node, Flow Edge, Flow Route and Flow Label.  The library is designed to limit dependencies between classes to make the build as small as possible.  Three.js Event Dispatch system is used to create a loosely coupled architecture.
 
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/ee6657e5-656f-4597-a383-22f2ad5e7cb1)
 
