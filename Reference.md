@@ -244,6 +244,32 @@ export interface FlowDiagramParameters {
 | nodes | Array of node parameters | empty |
 | edges | Array of edge parameters | empty |
 
+## Diagram Options
+```js
+export type FlowMaterialType = 'line' | 'geometry'
+
+export interface FlowDiagramOptions {
+  gridsize?: number
+  fonts?: Map<string, Font>
+  linecolor?: number | string
+  linestyle?: EdgeLineStyle
+  linedivisions?: number
+  linethickness?: number
+  lineoffset?: number
+  layout?: FlowLayout
+}```
+
+| Parameter | Description | Default |
+| -- | -- | -- |
+| gridsize | When dragging a node in the diagram, the position jumps at this grid size | 0 |
+| fonts | A map of font name to Font.  Used when FlowLabel is using TextGeometry implementation | undefined |
+| linecolor | Default color when adding edge | Edge default |
+| linestyle | Default line style when adding edge | Edge default |
+| linedivisions | Default divisions for smoothing lines when adding edge | Edge default |
+| linethickness | Default line thickness when adding edge | Edge default |
+| lineoffset | Default line offset when adding edge | Edge default |
+| layout | Provide custom implementation for node layout | No Op |
+
 ## Layout
 ```js
 export interface FlowLayout {
