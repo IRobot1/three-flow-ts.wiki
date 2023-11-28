@@ -25,30 +25,29 @@ npm install three-flow
    scene.add(flowDiagram);
    ```
 
-2. **Adding Nodes to the Diagram**
-   - Nodes are the fundamental elements of your flow diagram. Node and edge data can be declared or downloaded in a JSON file and loaded.
+2. **Adding Nodes and Edges to the Diagram**
+   - Nodes and Edges are the fundamental elements of your flow diagram. Node and edge data can be declared or downloaded in a JSON file and loaded.
 
 ```ts
 const diagram: FlowDiagramParameters = {
   nodes: [
     {
-      text: "1", color: 'green', y: 1,
+      id: "1", color: 'green', y: 1,
       label: { text: "Green Center", },
       labelanchor: 'top', labeltransform: { translate: { y: -0.1 } },
     },
     {
-      text: "2", color: 'red', x: 1.5,
+      id: "2", color: 'red', x: 1.5,
       label: { text: "Red Right" },
     },
     {
-      text: "3", color: 'gold', x: -1.5,
+      id: "3", color: 'gold', x: -1.5,
       label: { text: "Gold Left" },
     }
   ],
   edges: [
-    { v: "1", w: "3", },
-    { v: "1", w: "3", },
-    { v: "2", w: "1", }
+    { from: "2", to: "1", },
+    { from: "3", w: "2", },
   ]
 }
 
@@ -64,23 +63,23 @@ Alternatively, nodes and edges can be programmatically created using addNode and
 
 ```ts
 const node4 = flow.addNode({
-  text: '4', y: -0.5, color: 'blue',
+  id: '4', y: -0.5, color: 'blue',
   label: { text: 'Blue Square', color: 'white' }
 })
-flow.addEdge({ v: node4.name, w: '1' })
+flow.addEdge({ from: node4.name, to: '1' })
 ```
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/6e9fe656-4c49-4dae-9dcd-52977c01aade)
 
 3. ** Connectors **
-  - Connectors define interaction points on nodes where edges can connect. Use `FlowConnectors` to create and manage these connectors, enabling the creation of more organized and visually coherent flow diagrams. Connectors allow for more precise control over where edges attach to nodes, 
+  - Connectors define points on nodes where edges can connect. Use `FlowConnectors` to manage these connectors, enabling the creation of more organized and visually coherent flow diagrams. Connectors allow for more precise control over where edges attach to nodes, 
 
   ```javascript
   import { FlowConnectors } from 'three-flow';
 
   // Assuming 'flowNode' is an instance of FlowNode
   const flowConnectors = new FlowConnectors(flowDiagram);
-  const connectorParams = [{ id: 'connector1', anchor: 'left', radius: 0.05 }];
-  flowConnectors.addConnectors(flowNode, connectorParams);
+  const connectorParams = [{ id: 'connector1', anchor: 'top' }];
+  flowConnectors.addConnectors(node4, connectorParams);
   ```
   
 4. **Interactive Features**
@@ -94,7 +93,7 @@ flow.addEdge({ v: node4.name, w: '1' })
 
 #### Advanced Features
 - **Customizing Node Appearance**: Leverage the `FlowNode` class to customize nodes with different shapes, colors, and sizes.
-- **Event Handling**: Listen to events like `FlowEventType.NODE_ADDED` or `FlowEventType.NODE_REMOVED` for custom logic.
+- **Event Handling**: Listen to events on diagram like `FlowEventType.NODE_ADDED` or `FlowEventType.NODE_REMOVED` for custom logic.
 
 #### Next Steps
 - Explore the Three-Flow API for more advanced features and customization options.
