@@ -97,17 +97,16 @@
   - **Returns**: _Font | undefined_
   - **Example**: 
     ```javascript
-// Assuming 'diagram' is an instance of FlowDiagram
-let font = diagram.getFont('Arial'); // Retrieve Arial font
-
-// If 'Arial' font is not available, it returns undefined
-if (font) {
-    console.log('Arial font found');
-} else {
-    console.log('Arial font not found, using default font');
-    font = diagram.getFont(); // Retrieve default font
-}
-
+    // Assuming 'diagram' is an instance of FlowDiagram
+    let font = diagram.getFont('Arial'); // Retrieve Arial font
+    
+    // If 'Arial' font is not available, it returns undefined
+    if (font) {
+        console.log('Arial font found');
+    } else {
+        console.log('Arial font not found, using default font');
+        font = diagram.getFont(); // Retrieve default font
+    }
     ```
 
 - **addNode(node: FlowNodeParameters): FlowNode**
