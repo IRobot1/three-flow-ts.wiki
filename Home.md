@@ -2,9 +2,11 @@
 
 [Getting Start](https://github.com/IRobot1/three-flow-ts/wiki/Getting-Started)
 
-[Learn](https://github.com/IRobot1/three-flow-ts/wiki/Learn)
+[How To](https://github.com/IRobot1/three-flow-ts/wiki/How-To)
 
-[Features](https://github.com/IRobot1/three-flow-ts/wiki/Features)
+[Customizing](https://github.com/IRobot1/three-flow-ts/wiki/Customizing)
+
+[Examples](https://github.com/IRobot1/three-flow-ts/wiki/Examples)
 
 [Reference](https://github.com/IRobot1/three-flow-ts/wiki/Reference) - learn more about the full capabilities of each three-flow class.
 
