@@ -220,7 +220,7 @@
   - **Description**: Disposes of the diagram and its resources. Fires `FlowEventType.DISPOSE` event
   - **Returns**: `void`
 
-
+#### Override Methods
 - **createLineMaterial(purpose: string, color: number | string): Material**
   - **Description**: Override to create a new line material based on the purpose and color.
   - **Parameters**: 
