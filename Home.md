@@ -4,7 +4,7 @@
 
 [How To](https://github.com/IRobot1/three-flow-ts/wiki/How-To) - learn to use specific parameters and methods 
 
-[Customizing](https://github.com/IRobot1/three-flow-ts/wiki/Customizing) - customize the appearance of three-flow classes
+[Customizing](https://github.com/IRobot1/three-flow-ts/wiki/Customizing) - customize the appearance of three-flow classes to make your diagrams stand out
 
 [Examples](https://github.com/IRobot1/three-flow-ts/wiki/Examples) - review examples and what features they're using
 
