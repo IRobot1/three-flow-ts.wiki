@@ -1,13 +1,13 @@
 [Overview](https://github.com/IRobot1/three-flow-ts/wiki/Overview) - understand the big picture
 
-[Getting Start](https://github.com/IRobot1/three-flow-ts/wiki/Getting-Started)
+[Getting Start](https://github.com/IRobot1/three-flow-ts/wiki/Getting-Started) - just the basics
 
-[How To](https://github.com/IRobot1/three-flow-ts/wiki/How-To)
+[How To](https://github.com/IRobot1/three-flow-ts/wiki/How-To) - learn to use specific parameters and methods 
 
-[Customizing](https://github.com/IRobot1/three-flow-ts/wiki/Customizing)
+[Customizing](https://github.com/IRobot1/three-flow-ts/wiki/Customizing) - customize the appearance of three-flow classes
 
-[Examples](https://github.com/IRobot1/three-flow-ts/wiki/Examples)
+[Examples](https://github.com/IRobot1/three-flow-ts/wiki/Examples) - review examples and what features they're using
 
-[Reference](https://github.com/IRobot1/three-flow-ts/wiki/Reference) - learn more about the full capabilities of each three-flow class.
+[Reference](https://github.com/IRobot1/three-flow-ts/wiki/Reference) - detailed documentation on parameters, classes and events
 
-[Roadmap](https://github.com/IRobot1/three-flow-ts/wiki/Roadmap)
+[Roadmap](https://github.com/IRobot1/three-flow-ts/wiki/Roadmap) - changes and features being planned
