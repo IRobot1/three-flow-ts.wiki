@@ -4,7 +4,7 @@
 
 [Flow Edge](https://github.com/IRobot1/three-flow-ts/wiki/Flow-Edge)
 
-## Flow Route
+[Flow Route](https://github.com/IRobot1/three-flow-ts/wiki/Flow-Route)
 
 ## Flow Label
 
