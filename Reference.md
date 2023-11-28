@@ -1,5 +1,6 @@
-[Parameters](https://github.com/IRobot1/three-flow-ts/wiki/Parameters) 
+[Parameters](https://github.com/IRobot1/three-flow-ts/wiki/Parameters) - data passed to various flow classes
 
-[Events](https://github.com/IRobot1/three-flow-ts/wiki/Events)
+[Classes](https://github.com/IRobot1/three-flow-ts/wiki/Classes) - three-flow API
 
-[Classes](https://github.com/IRobot1/three-flow-ts/wiki/Classes)
+[Events](https://github.com/IRobot1/three-flow-ts/wiki/Events) - interactive event sources
+
