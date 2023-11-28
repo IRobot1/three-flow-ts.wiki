@@ -268,15 +268,3 @@ export interface FlowDiagramOptions {
 | lineoffset | Default line offset when adding edge | Edge default |
 | layout | Provide custom implementation for node layout | No Op |
 
-## Layout
-```js
-export interface FlowLayout {
-  layout(nodes:Array<FlowNodeParameters>, edges:Array<FlowEdgeParameters>, options: any, filter?: (nodeId: string) => boolean): LayoutResult;
-  dispose(): void;
-}
-```
-
-| Parameter | Description | Default |
-| -- | -- | -- |
-| layout | Implement to layout nodes and edges, given implementation specific options and optional node filter | No Op |
-| dispose | Implement to dispose of any cached data |
