@@ -6,12 +6,12 @@ export type LabelAlignY = 'middle' | 'top' | 'bottom'
 export type LabelTextAlign = 'left' | 'right' | 'center' | 'justify'
 
 export interface FlowLabelParameters {
-  text?: string;
+  text?: string
   isicon?: boolean // text is the name of an icon. see https://fonts.google.com/icons
-  size?: number;
-  color?: number | string;
-  font?: string;
-  padding?: number;
+  size?: number
+  material?: MeshBasicMaterialParameters
+  font?: string
+  padding?: number
   alignX?: LabelAlignX
   alignY?: LabelAlignY
   hidden?: boolean
@@ -24,7 +24,7 @@ export interface FlowLabelParameters {
 | text | The text to show in the label or the icon name. | blank |
 | isicon | When using Troika label, set text to the name of an icon from https://fonts.google.com/icons. | false |
 | size | Size of the text. | 0.1 |
-| color | Hex number of color or '#rrggbb' or CSS color name. | black |
+| material | Color and other material properties | black |
 | font | When using text geometry, name of a loaded font registered with Flow Diagram | undefined |
 | padding | Space around the text. | 0.1 |
 | alignX | Horizontal align left, right or centered. | center |
@@ -51,19 +51,19 @@ export interface FlowTransform {
 ```js
 export type AnchorType = 'left' | 'right' | 'top' | 'bottom' | 'center'
 export interface FlowConnectorParameters {
-  id: string;
-  anchor?: AnchorType; // default is left
-  index?: number; // order when there are multiple
-  userData?: { [key: string]: any };
+  id: string
+  anchor?: AnchorType // default is left
+  index?: number // order when there are multiple
+  userData?: { [key: string]: any }
   label?: FlowLabelParameters
   labeloffset?: number // default is 1.5 times size of geometry
-  transform?: FlowTransform; // adjust position and rotation
+  transform?: FlowTransform // adjust position and rotation
   shape?: string // allow each connector to have custom shape
-  color?: number | string
+  hidden?: boolean
+  material?: MeshBasicMaterialParameters
   radius?: number // shape radius
   width?: number  // if shape has specific width, otherwise radius*2
   height?: number // if shape has specific height, otherwise radius*2
-  hidden?: boolean
 }
 ```
 | Parameter | Description | Default |
@@ -76,7 +76,7 @@ export interface FlowConnectorParameters {
 | labeloffset | Label offset from connector shape | 1.5 | 
 | transform | Optional transform connector shape | undefined |
 | shape | Shape name to identify type of connector | circle |
-| color | Hex number of color or '#rrggbb' or CSS color name. | black |
+| material | Color and other material properties | black |
 | radius | Radius of shape | 0.1 |
 | width | Width of shape | radius*2 |
 | height | Height of shape | radius*2 |
@@ -88,13 +88,14 @@ export interface FlowConnectorParameters {
 export type ArrowStyle = 'default'
 
 export interface FlowArrowParameters {
-  width?: number;
-  height?: number;
-  indent?: number;
+  type?: ArrowType
+  width?: number
+  height?: number
+  indent?: number
 
-  color?: number | string;
-  arrowstyle?: ArrowStyle;
-  scale?: number;
+  material?: MeshBasicMaterialParameters
+  arrowstyle?: ArrowStyle
+  scale?: number
 }
 ```
 | Parameter | Description | Default |
@@ -102,7 +103,7 @@ export interface FlowArrowParameters {
 | width | Width of arrow wings | 0.15 |
 | height | Length of arrow | 0.3 |
 | indent | Indent of arrow head | 0.05 |
-| color | Hex number of color or '#rrggbb' or CSS color name. | black |
+| material | Color and other material properties | black |
 | arrowstyle | Style of arrow.  Useful when overriding | default |
 | scale | Scale of mesh | 1 |
 
@@ -112,23 +113,23 @@ export interface FlowArrowParameters {
 export type EdgeLineStyle = 'straight' | 'offset' | 'split' | 'spline'
 
 export interface FlowEdgeParameters {
-  from: string; // from node id
-  to: string; // to node id
-  id?: string;
+  from: string // from node id
+  to: string // to node id
+  id?: string
 
   points?: Array<{ x: number, y: number }>  // dagre layout positions of line segments
 
-  color?: number | string;
-  linestyle?: EdgeLineStyle;
-  lineoffset?: number; // offset from connector to start bending line (when linestyle is offset or spline)
-  divisions?: number;
-  thickness?: number;
-  toarrow?: FlowArrowParameters;
-  fromarrow?: FlowArrowParameters;
-  userData?: { [key: string]: any };
+  material?: MeshBasicMaterialParameters
+  linestyle?: EdgeLineStyle
+  lineoffset?: number // offset from connector to start bending line (when linestyle is offset or spline)
+  divisions?: number
+  thickness?: number
+  toarrow?: FlowArrowParameters
+  fromarrow?: FlowArrowParameters
+  userData?: { [key: string]: any }
 
-  fromconnector?: string; // optional connector id on from node
-  toconnector?: string;   // optional connector id on to node
+  fromconnector?: string // optional connector id on from node
+  toconnector?: string   // optional connector id on to node
 }
 ```
 
@@ -138,7 +139,7 @@ export interface FlowEdgeParameters {
 | to | node id | Required |
 | id | Unique id.  Assigned to Object3D name | e<total edges+1> |
 | points | Dagre layout positions | undefined |
-| color | Hex number of color or '#rrggbb' or CSS color name. | white |
+| material | Color and other material properties | black |
 | linestyle | Style of line | spline |
 | lineoffset | When offset or spline, length of small line segment from connector | 0.2 |
 | divisions | When spline, smooth straight line amount | 20 |
@@ -154,32 +155,32 @@ export interface FlowEdgeParameters {
 export type FlowNodeType = 'node' | 'route'
 
 export interface FlowNodeParameters {
-  id?: string;
+  id?: string
   type?: FlowNodeType
-  x?: number;
-  y?: number;
-  z?: number;
-  width?: number;
-  minwidth?: number;
-  maxwidth?: number;
-  height?: number;
-  minheight?: number;
-  maxheight?: number;
-  color?: number | string;
-  label?: FlowLabelParameters;
-  labelanchor?: AnchorType;
-  labeltransform?: FlowTransform;
-  userData?: { [key: string]: any };
-  resizable?: boolean;
-  resizecolor?: number | string;
-  draggable?: boolean;
-  scalable?: boolean;
-  selectable?: boolean;
-  scalecolor?: number | string;
-  scale?: number;
-  minscale?: number;
-  maxscale?: number;
-  hidden?: boolean;
+  x?: number
+  y?: number
+  z?: number
+  width?: number
+  minwidth?: number
+  maxwidth?: number
+  height?: number
+  minheight?: number
+  maxheight?: number
+  material?: MeshBasicMaterialParameters
+  label?: FlowLabelParameters
+  labelanchor?: AnchorType
+  labeltransform?: FlowTransform
+  userData?: { [key: string]: any }
+  resizable?: boolean
+  resizematerial?: MeshBasicMaterialParameters
+  draggable?: boolean
+  scalable?: boolean
+  selectable?: boolean
+  scalematerial?: MeshBasicMaterialParameters
+  scale?: number
+  minscale?: number
+  maxscale?: number
+  hidden?: boolean
   connectors?: FlowConnectorParameters[]
 }
 ```
@@ -197,17 +198,17 @@ export interface FlowNodeParameters {
 | height | Height of visual | 1 |
 | minheight | Minimum height when resizing | Initial height |
 | maxheight | Maximum width when resizing | Infinity |
-| color | Hex number of color or '#rrggbb' or CSS color name. | white |
+| material | Color and other material properties | white |
 | label | Optional label to in node | undefined |
 | labelanchor | Label location at boundary | center |
 | labeltransform | Label transform to adjust position or rotation | undefined |
 | userData | Assigned to Object3D userData | undefined |
 | resizable | When true, node is resizable.  See min/max width/height | true |
-| resizecolor | Color of resizing handle | black |
+| resizematerial | Color and other material properties of resizing handle | black |
 | draggable | When true, node can be dragged around | true |
 | selectable | When true, node is included when Raycasting.  Used for hovering and selecting a node | true |
 | scalable | When true, node can be scaled.  See min/max scale | true |
-| scalecolor | Color of scaling handle | black |
+| scalecolor | Color and other material properties of scaling handle | black |
 | scale | Initial scale of node | 1 |
 | minscale | Minimum scale when scaling | Initial scale |
 | maxscale | Maximum scale when scaling | Infinity  |
@@ -249,7 +250,7 @@ export type FlowMaterialType = 'line' | 'geometry'
 export interface FlowDiagramOptions {
   gridsize?: number
   fonts?: Map<string, Font>
-  linecolor?: number | string
+  linematerial?: MeshBasicMaterialParameters
   linestyle?: EdgeLineStyle
   linedivisions?: number
   linethickness?: number
@@ -261,7 +262,7 @@ export interface FlowDiagramOptions {
 | -- | -- | -- |
 | gridsize | When dragging a node in the diagram, the position jumps at this grid size | 0 |
 | fonts | A map of font name to Font.  Used when FlowLabel is using TextGeometry implementation | undefined |
-| linecolor | Default color when adding edge | Edge default |
+| linematerial | Default color and other material properties when adding edge | Edge default |
 | linestyle | Default line style when adding edge | Edge default |
 | linedivisions | Default divisions for smoothing lines when adding edge | Edge default |
 | linethickness | Default line thickness when adding edge | Edge default |
