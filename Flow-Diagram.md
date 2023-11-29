@@ -8,7 +8,7 @@
     - `options` (_FlowDiagramOptions_, optional): Configuration options for the diagram.
   - **Example**: 
     ```javascript
-    const diagram = new FlowDiagram({ gridsize: 10, linecolor: 0xff0000 });
+    const diagram = new FlowDiagram({ gridsize: 10, linematerial: {color: 0xff0000 } });
     ```
 
 #### Properties
@@ -165,7 +165,7 @@
         id: 'edge1',
         from: 'node1',
         to: 'node2',
-        color: 0xff0000
+        material: {color: 0xff0000}
     };
     
     const newEdge = diagram.addEdge(newEdgeParameters);
@@ -197,12 +197,12 @@
     - `id` (_string_): The ID of the edge to check.
   - **Returns**: _FlowEdge | undefined_ - The edge if found, otherwise undefined.
 
-- **getMaterial(type: FlowMaterialType, purpose: string, color: number | string): Material**
+- **getMaterial(type: FlowMaterialType, purpose: string, color: ColorRepresentation): Material**
   - **Description**: Retrieves a material based on type, purpose, and color.
   - **Parameters**: 
     - `type` (_FlowMaterialType_): The type of material (line or geometry).
     - `purpose` (_string_): The purpose of the material.
-    - `color` (_number | string_): The color of the material.
+    - `color` (_ColorRepresentation_): The color of the material.
   - **Returns**: _Material_ - The retrieved material.
   - **Example**:
     ```javascript
@@ -221,11 +221,11 @@
   - **Returns**: `void`
 
 #### Override Methods
-- **createLineMaterial(purpose: string, color: number | string): Material**
+- **createLineMaterial(purpose: string, color: ColorRepresentation): Material**
   - **Description**: Override to create a new line material based on the purpose and color.
   - **Parameters**: 
     - `purpose` (_string_): The purpose of the material.
-    - `color` (_number | string_): The color for the material.
+    - `color` (_ColorRepresentation_): The color for the material.
   - **Returns**: _Material_ - The newly created line material.
   - **Example**:
     ```javascript
@@ -236,16 +236,16 @@
     }
 
     // or
-    flow.createLineMaterial = (purpose: string, color: number | string): Material => {
+    flow.createLineMaterial = (purpose: string, color: ColorRepresentation): Material => {
       return new CustomLineBasicMaterial({ color });
     }
     ```
 
-- **createMeshMaterial(purpose: string, color: number | string): Material**
+- **createMeshMaterial(purpose: string, color: ColorRepresentation): Material**
   - **Description**: Creates a new mesh material based on the purpose and color.
   - **Parameters**: 
     - `purpose` (_string_): The purpose of the material.
-    - `color` (_number | string_): The color for the material.
+    - `color` (_ColorRepresentation_): The color for the material.
   - **Returns**: _Material_ - The newly created mesh material.
   - **Example**:
     ```javascript
@@ -255,7 +255,7 @@
       }
     }
     // or
-    flow.createMeshMaterial = (purpose: string, color: number | string): Material => {
+    flow.createMeshMaterial = (purpose: string, color: ColorRepresentation): Material => {
       return new MeshStandardMaterial({ color, opacity: 0.99 });
     }
 
