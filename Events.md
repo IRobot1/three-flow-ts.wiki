@@ -9,11 +9,11 @@ export const InteractiveEventType = {
 ```
 
 | Event | Purpose |
-| -- | -- | -- |
-| InteractiveEventType.POINTERMOVE | Fired when the mouse, pointer or VR controller moves | |
-| InteractiveEventType.POINTERDOWN| Fired when the mouse, pointer or VR controller button is pressed | |
-| InteractiveEventType.POINTERUP| Fired when the mouse, pointer or VR controller button is released | |
-| InteractiveEventType.CLICK| Fired when the mouse, pointer or VR controller button is pressed | |
+| -- | -- | 
+| InteractiveEventType.POINTERMOVE | Fired when the mouse, pointer or VR controller moves | 
+| InteractiveEventType.POINTERDOWN| Fired when the mouse, pointer or VR controller button is pressed | 
+| InteractiveEventType.POINTERUP| Fired when the mouse, pointer or VR controller button is released | 
+| InteractiveEventType.CLICK| Fired when the mouse, pointer or VR controller button is pressed | 
 
 All events include position as Vector3 and data as [Raycaster intersect result](https://threejs.org/docs/index.html?q=ray#api/en/core/Raycaster.intersectObject)
 
