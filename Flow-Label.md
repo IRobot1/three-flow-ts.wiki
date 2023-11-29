@@ -9,7 +9,7 @@
   - **Example**: 
     ```javascript
     const flowDiagram = new FlowDiagram();
-    const labelParams = { text: 'Hello', size: 0.1, color: 'blue' };
+    const labelParams = { text: 'Hello', size: 0.1, material:{color: 'blue'} };
     const flowLabel = new FlowLabel(flowDiagram, labelParams);
     flowLabel.updateLabel();
 
@@ -26,7 +26,7 @@
   - **Type**: `number`
   - **Description**: Gets or sets the font size of the label.
 - **color**
-  - **Type**: `number | string`
+  - **Type**: `ColorRepresentation`
   - **Description**: Gets or sets the color of the label.
 - **padding**
   - **Type**: `number`
