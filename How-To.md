@@ -42,7 +42,7 @@ flowDiagram.gridsize = 0
 > TODO: add plane behind diagram mesh with custom shader
 
 #### Customize the Materials used by Nodes or Connectors
-Override flow diagram createMaterial method.  
+When a node or connector needs a material, a flow diagram requests a Mesh material.  Override a flow diagram createMaterial method.  
 ```js
 class CustomFlowDiagram extends FlowDiagram {
   override createMeshMaterial(purpose: string, color: number | string): Material {
@@ -67,10 +67,49 @@ flowDiagram.createMeshMaterial = (purpose: string, color: number | string): Mate
 // all meshes will now use MeshStandardMaterial
 ```
 
-* Customize the Materials used by Edges
-* Share Materials 
-* Reuse Geometry
-* Add Custom Events to a Diagram
+#### Customize the Materials used by Edges
+When an edge is rendered using a line, a flow diagram requests a line material.  To provide a custom line material, override the createLineMaterial method for your flow diagram.
+```js
+class CustomFlowDiagram extends FlowDiagram {
+  override createLineMaterial(purpose: string, color: number | string): Material {
+    return new CustomLineMaterial({ color });
+  }
+}
+const flowDiagram = new CustomFlowDiagram()
+scene.add(flowDiagram)
+
+// all edges will now use CustomLineMaterial
+```
+
+Another approach is override the method directly without creating a custom class.  
+```js
+const flowDiagram = new FlowDiagram()
+scene.add(flowDiagram)
+
+flowDiagram.createLineMaterial = (purpose: string, color: number | string): Material => {
+  return new CustomLineMaterial({ color });
+}
+
+// all edges will now use CustomLineMaterial
+```
+
+When an edge is rendered using geometry, override the createMeshMaterial method.
+
+#### Share Materials 
+Flow diagrams material requests include a purpose and color.  When two meshes have the same purpose and color, the material is shared.  To prevent this, override getMaterial and provide a unique purpose. 
+
+```js
+  let instance = 0
+  let getMaterialOld = flow.getMaterial // original method
+  flow.getMaterial = (type: FlowMaterialType, purpose: string, color: number | string): Material => {
+    if (purpose == 'custom') purpose = `purpose${instance++}`
+    return getMaterialOld(type, purpose, color)
+  }
+```
+> Note that its not a good practice to create hundreds of material instances for the same color.  Try to use sharing when possible to improve render performance.
+
+#### Add Custom Events to a Diagram
+Use custom EventDispatcher types in your derived types to add custom event to a diagram
 
 # Nodes
 * Change the Size of a Node
@@ -91,6 +130,8 @@ flowDiagram.createMeshMaterial = (purpose: string, color: number | string): Mate
 * Group Nodes Together
 * Expand and Collapse a Group
 * Detect Node Overlap when Dragging
+
+
 
 # Edges
 * Change the Line Style of an Edge
@@ -119,6 +160,8 @@ flowDiagram.createMeshMaterial = (purpose: string, color: number | string): Mate
 * Limit Number of Connected Edges
 * Add Custom Events to a Connector
 * Enable/Disable a Connector
+#### Reuse Geometry
+When nodes, edges or connectors contain the same geometry repeated hundreds of times, pre-create the geometry and return it for each
 
 # Routes
 * Change the Size or Color of a Route
