@@ -16,7 +16,7 @@ class ProcessFlowDiagram extends FlowDiagram {
 
   constructor(options?: FlowDiagramOptions) { super(options) }
 
-  override createMeshMaterial(purpose: string, color: number | string): Material {
+  override createMeshMaterial(purpose: string, color: ColorRepresentation): Material {
     return new MeshStandardMaterial({ color, side: DoubleSide });
   }
 
@@ -39,7 +39,7 @@ The ProcessEdge class overrides createGeometry to use Three.js [TubeGeometry](ht
 ```js
 class ProcessEdge extends FlowEdge {
   constructor(diagram: ProcessFlowDiagram, edge: FlowEdgeParameters) {
-    edge.color = 'orange'
+    edge.material = {color : 'orange'}
     super(diagram, edge)
   }
 
@@ -63,7 +63,7 @@ interface ProcessShape extends FlowNodeParameters {
 
 class ProcessNode extends FlowNode {
   constructor(diagram: ProcessFlowDiagram, parameters: ProcessShape) {
-    parameters.color = '#018083'
+    parameters.material = {color : '#018083'}
     super(diagram, parameters)
 
     const geometry = this.makeGeometry(parameters.shape, parameters.width! + 0.05, parameters.height! + 0.05)
@@ -155,7 +155,7 @@ class PopoutCircleNode extends FlowNode {
     this.add(mesh)
 
     if (parameters.icon) {
-      const iconparams = <FlowLabelParameters>{ text: parameters.icon, isicon: true, size: 0.3, color: 'white' }
+      const iconparams = <FlowLabelParameters>{ text: parameters.icon, isicon: true, size: 0.3, material: {color: 'white'} }
       const icon = diagram.createLabel(iconparams)
       icon.position.set(0, 0.15, 0.051)
       icon.updateLabel()
