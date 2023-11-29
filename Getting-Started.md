@@ -19,16 +19,16 @@ Welcome to the Three-Flow library! This guide will help you get started with int
 const diagram: FlowDiagramParameters = {
   nodes: [
     {
-      id: "1", color: 'green', y: 1,
+      id: "1", material: {color: 'green'}, y: 1,
       label: { text: "Green Center", },
       labelanchor: 'top', labeltransform: { translate: { y: -0.1 } },
     },
     {
-      id: "2", color: 'red', x: 1.5,
+      id: "2", material: {color: 'red'}, x: 1.5,
       label: { text: "Red Right" },
     },
     {
-      id: "3", color: 'gold', x: -1.5,
+      id: "3", material: {color: 'gold'}, x: -1.5,
       label: { text: "Gold Left" },
     }
   ],
@@ -50,8 +50,8 @@ Alternatively, nodes and edges can be programmatically created using addNode and
 
 ```ts
 const node4 = flow.addNode({
-  id: '4', y: -0.5, color: 'blue',
-  label: { text: 'Blue Square', color: 'white' }
+  id: '4', y: -0.5, material: {color: 'blue'},
+  label: { text: 'Blue Square', material: {color: 'white'} }
 })
 flow.addEdge({ from: node4.name, to: '1' })
 ```
