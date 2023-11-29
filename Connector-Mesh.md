@@ -20,7 +20,7 @@
   - **Type**: `AnchorType`
   - **Description**: The anchor position of the connector on the node.
 - **color**
-  - **Type**: `number | string`
+  - **Type**: `ColorRepresentation`
   - **Description**: The color of the connector.
 - **label**
   - **Type**: `FlowLabel | undefined`
