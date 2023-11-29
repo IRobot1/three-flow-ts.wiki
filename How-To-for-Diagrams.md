@@ -7,7 +7,7 @@ scene.add(flowDiagram)
 
 // use Exporter class in examples to send to browser downloads
 const exporter = new Exporter()
-exporter.saveJSON(flow.save(), 'diagram')
+exporter.saveJSON(flowDiagram.save(), 'diagram')
 ```
 
 ### Load a Diagram from a Server
@@ -99,8 +99,8 @@ Flow diagrams material requests include a purpose and color.  When two meshes ha
 
 ```js
   let instance = 0
-  let getMaterialOld = flow.getMaterial // original method
-  flow.getMaterial = (type: FlowMaterialType, purpose: string, color: number | string): Material => {
+  let getMaterialOld = flowDiagram.getMaterial // original method
+  flowDiagram.getMaterial = (type: FlowMaterialType, purpose: string, color: number | string): Material => {
     if (purpose == 'custom') purpose = `purpose${instance++}`
     return getMaterialOld(type, purpose, color)
   }
