@@ -1,6 +1,8 @@
 ## Loader
 The [loader example](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/loader.ts) demonstrates loading diagrams from a JSON file.  There are three example JSON diagrams in a drop down list.  See [How To Load a Diagram from a Server](https://github.com/IRobot1/three-flow-ts/wiki/How-To-for-Diagrams#load-a-diagram-from-a-server) for code to load diagrams
 
+![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/82a369e0-a189-4d83-b1e4-6fec1acd6446)
+
 This example also uses Three.js Text Geometry for displaying labels. See [How To Register a Font for using by Three Flow Diagram](https://github.com/IRobot1/three-flow-ts/wiki/How-To-for-Diagrams#register-a-font-for-use-by-three-flow-diagram) to learn how to use custom fonts.
 
 ## Process
