@@ -10,13 +10,13 @@
   - **Example**: 
     ```javascript
     const flowDiagram = new FlowDiagram();
-    const edgeParams = { id: 'edge1', from: 'node1', to: 'node2', color: 'blue' };
+    const edgeParams = { id: 'edge1', from: 'node1', to: 'node2', material:{color: 'blue'} };
     const flowEdge = new FlowEdge(flowDiagram, edgeParams);
     ```
 
 #### Properties
 - **color**
-  - **Type**: `number | string`
+  - **Type**: `ColorRepresentation`
   - **Description**: Gets or sets the color of the edge.
 - **linestyle**
   - **Type**: `EdgeLineStyle`
