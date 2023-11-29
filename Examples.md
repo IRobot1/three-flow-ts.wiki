@@ -4,7 +4,7 @@ The [loader example](https://github.com/IRobot1/three-flow-ts/blob/master/src/ex
 This example also uses Three.js Text Geometry for displaying labels. See [How To Register a Font for using by Three Flow Diagram](https://github.com/IRobot1/three-flow-ts/wiki/How-To-for-Diagrams#register-a-font-for-use-by-three-flow-diagram) to learn how to use custom fonts.
 
 ## Process
-The [process example](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/process.ts) demonstrates creating custom node and edge geometry to create a basic visual for a process flow diagram.  The nodes and edges are programmatically added using addNode and addEdge.
+The [process example](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/process.ts) demonstrates creating custom node and edge geometry to create a basic visual for a process flow diagram.  The nodes and edges are programmatically added using addNode and addEdge.  The diagram adds `FlowInteraction` so the shapes are draggable.
 
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/fd2f5cc0-6281-4966-b53e-ed8cf95f19f0)
 
