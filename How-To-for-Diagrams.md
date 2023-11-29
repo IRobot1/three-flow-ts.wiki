@@ -109,3 +109,27 @@ Flow diagrams material requests include a purpose and color.  When two meshes ha
 
 ### Add Custom Events to a Diagram
 Use custom EventDispatcher types in your derived types to add custom event to a diagram
+
+### Register a Font for Use by Three-Flow Diagram
+First review Three.js topic on [FontLoader](https://threejs.org/docs/index.html?q=font#examples/en/loaders/FontLoader) and facetype fonts.  For each font, use FontLoader to create a Font object and register the name and Font with a Flow Diagram.  If there is only one font, register with the name `default`.
+
+Three.js repo includes some [example fonts](https://github.com/mrdoob/three.js/tree/master/examples/fonts) for easy copying to get started.
+
+```js
+const options: FlowDiagramOptions = { 
+  options.fonts = new Map<string, Font>([])
+}
+const flowDiagram = new FlowDiagram(options)
+scene.add(flowDiagram)
+
+const loader = new FontLoader();
+loader.load("assets/helvetiker_regular.typeface.json", (font) => {
+  options.fonts.set('default', font)
+});
+loader.load("assets/gentilis_regular.typeface.json", (font) => {
+  options.fonts.set('gentilis', font)
+});
+
+// use the gentilis for labels in this node
+flowDiagram.addNode({ id: '4', x: -2, y: 1.5, color: 'blue', label: { text: 'Title4', font: 'gentilis', color: 'white' } })
+```
