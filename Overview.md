@@ -18,7 +18,7 @@ Flow diagram supports line and basic materials by default.  By naming materials,
 Flow diagrams support reading and writing node and edge parameters to and from a JavaScript object.  This object can be saved to a JSON file.  JSON files containing node and edge data can be downloaded from a server and loaded into a flow diagram.  See the [loader.ts](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/loader.ts) example in the repo for how to do this.
 
 ## Connectors
-Connectors are an extension within the core library. Connectors provide a way for nodes to define specific anchor locations around the boundary of the shape where edges should connect.  By default four anchor locations (left, right, top and bottom) are supported. Using an index allows multiple connectors at each anchor location to be spaced apart.
+Connectors are an extension within the core library. Connectors provide a way for nodes to define specific anchor locations around the boundary of the shape where edges should connect.  By default four anchor locations (left, right, top and bottom) are supported. Using an index allows multiple connectors at each anchor location to be spaced apart and in a specific order.
 
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/85b4dd06-2161-42c4-b186-d4a2a90421df)
 
