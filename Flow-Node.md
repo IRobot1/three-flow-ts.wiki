@@ -10,7 +10,7 @@
   - **Example**: 
     ```javascript
     const flowDiagram = new FlowDiagram();
-    const nodeParams = { id: 'node1', color: 'red', width: 100, height: 50 };
+    const nodeParams = { id: 'node1', material: {color: 'red'}, width: 100, height: 50 };
     const flowNode = new FlowNode(flowDiagram, nodeParams);
     ```
 
@@ -22,7 +22,7 @@
   - **Type**: `number`
   - **Description**: Gets or sets the height of the node. The value is clamped between `minheight` and `maxheight`. Fires `FlowEventType.HEIGHT_CHANGED` event
 - **color**
-  - **Type**: `number | string`
+  - **Type**: `ColorRepresentation`
   - **Description**: Gets or sets the color of the node.
 - **resizable**
   - **Type**: `boolean`
