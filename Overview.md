@@ -22,7 +22,7 @@ Connectors are an extension within the core library. Connectors provide a way fo
 
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/85b4dd06-2161-42c4-b186-d4a2a90421df)
 
-A Connector extends Mesh.  Connectors can have any shape, size and color.  A connector supports an optional label that is either to its left or right.  Connectors move correctly when a nodes width or height changes.  Each connector supports a transform to adjust the position or rotation.  Finally, connectors can be hidden to avoid visual clutter.
+A Connector extends Mesh.  Connectors can have any shape, size and material.  A connector supports an optional label that is either to its left or right.  Connectors move correctly when a nodes width or height changes.  Each connector supports a transform to adjust the position or rotation.  Finally, connectors can be hidden to avoid visual clutter.
 
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/fd2f5cc0-6281-4966-b53e-ed8cf95f19f0)
 
