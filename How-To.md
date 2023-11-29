@@ -24,12 +24,49 @@ fileLoader.load(`assets/diagram.json`, (data) => {
   // load diagram into scene
   flowDiagram.load(diagram)
 });
-
 ```
-* Change the Diagram Snap to Grid
-* Show Snap To Grid Lines
-* Show Snap To Grid Dots
-* Customize the Materials used by Nodes or Connectors
+
+#### Change the Diagram Snap to Grid Size
+The snap to grid size is an option when the diagram is create or can be changed at runtime
+```js
+const flowDiagram = new FlowDiagram({ gridsize: 0.3 })
+scene.add(flowDiagram)
+
+// or change at runtime
+flowDiagram.gridsize = 0
+```
+#### Show Snap To Grid Lines
+> TODO: add plane behind diagram mesh with custom shader
+
+#### Show Snap To Grid Dots
+> TODO: add plane behind diagram mesh with custom shader
+
+#### Customize the Materials used by Nodes or Connectors
+Override flow diagram createMaterial method.  
+```js
+class CustomFlowDiagram extends FlowDiagram {
+  override createMeshMaterial(purpose: string, color: number | string): Material {
+    return new MeshStandardMaterial({ color, side: purpose == 'arrow' ? DoubleSide : FrontSide });
+  }
+}
+const flowDiagram = new CustomFlowDiagram()
+scene.add(flowDiagram)
+
+// all meshes will now use MeshStandardMaterial
+```
+
+Another approach is override the method directly without creating a custom class.  This approach is required when hosting an example in codesandbox
+```js
+const flowDiagram = new FlowDiagram()
+scene.add(flowDiagram)
+
+flowDiagram.createMeshMaterial = (purpose: string, color: number | string): Material => {
+  return new MeshStandardMaterial({ color, side: purpose == 'arrow' ? DoubleSide : FrontSide });
+}
+
+// all meshes will now use MeshStandardMaterial
+```
+
 * Customize the Materials used by Edges
 * Share Materials 
 * Reuse Geometry
