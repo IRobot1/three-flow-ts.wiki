@@ -106,7 +106,7 @@ The [popout example](https://github.com/IRobot1/three-flow-ts/blob/master/src/ex
 
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/cd083072-df66-4c8b-810f-3ee933c39fac)
 
-The flow diagram is a child of a background plane and set slightly forward to avoid z-fighting.  The default edge line style is set to split to allow breaks for edges that are not aligned.
+The flow diagram is a child of a background plane and set slightly forward to avoid z-fighting.  The default edge line style is set to `split` to allow breaks for edges that are not aligned.
 
 ```js
 const background = new Mesh(new PlaneGeometry(20, 10), new MeshStandardMaterial())
@@ -118,7 +118,7 @@ background.add(flow);
 flow.position.z = 0.1
 ```
 
-The custom PopoutFlowDiagram class creates different nodes spending on the shape.  Popout shape includes additional parameter for controlling the extrude geometry settings.
+The custom PopoutFlowDiagram class creates different nodes depending on the shape.  Popout shape includes additional parameters for controlling the extrude geometry settings.
 
 ```js
 type PopoutShapeType = 'circle' | 'stadium'
@@ -141,6 +141,49 @@ class PopoutFlowDiagram extends FlowDiagram {
       return new PopoutStadiumNode(this, node)
   }
 }
+```
+
+PopoutCircleNode renders a flat circle, an extruded circle on top and an icon using Troika label
+```js
+class PopoutCircleNode extends FlowNode {
+  constructor(diagram: PopoutFlowDiagram, parameters: PopoutShape) {
+    super(diagram, parameters)
+
+    const mesh = new Mesh(this.createCircle(parameters), diagram.getMaterial('geometry', 'border', parameters.extrudecolor))
+    mesh.position.z = 0.001
+    mesh.castShadow = true
+    this.add(mesh)
+
+    if (parameters.icon) {
+      const iconparams = <FlowLabelParameters>{ text: parameters.icon, isicon: true, size: 0.3, color: 'white' }
+      const icon = diagram.createLabel(iconparams)
+      icon.position.set(0, 0.15, 0.051)
+      icon.updateLabel()
+
+      this.add(icon)
+    }
+  }
+
+  override createGeometry(parameters: PopoutShape): BufferGeometry {
+    return new CircleGeometry(this.width / 2, 64)
+  }
+
+  createCircle(parameters: PopoutShape): BufferGeometry {
+    const circleShape = new Shape();
+    const radius = parameters.extruderadius; // radius of the circle
+    circleShape.absarc(0, 0, radius, 0, Math.PI * 2, false);
+
+    // Define extrusion settings
+    const extrudeSettings = <ExtrudeGeometryOptions>{
+      curveSegments: 64,
+      depth: parameters.extrudedepth, // extrusion depth
+      bevelEnabled: false // no bevel
+    };
+
+    return new ExtrudeGeometry(circleShape, extrudeSettings);
+  }
+}
+
 ```
 
 
