@@ -6,7 +6,7 @@ The [loader example](https://github.com/IRobot1/three-flow-ts/blob/master/src/ex
 This example also uses Three.js Text Geometry for displaying labels. See [How To Register a Font for using by Three Flow Diagram](https://github.com/IRobot1/three-flow-ts/wiki/How-To-for-Diagrams#register-a-font-for-use-by-three-flow-diagram) to learn how to use custom fonts.
 
 ## Process
-The [process example](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/process.ts) demonstrates creating custom node and edge geometry to create a basic visual for a process flow diagram.  The nodes and edges are programmatically added using addNode and addEdge.  The diagram adds `FlowInteraction` so the shapes are draggable.
+The [process example](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/process.ts) demonstrates creating custom node and edge geometry to create a basic visual for a process flow diagram.  The nodes and edges are programmatically added using addNode and addEdge.  `FlowInteraction` is used so the shapes are draggable.
 
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/fd2f5cc0-6281-4966-b53e-ed8cf95f19f0)
 
@@ -102,5 +102,46 @@ class ProcessNode extends FlowNode {
 With shadows and a spot light, the result looks pretty good.
 
 ## Pop Out
+The [popout example](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/popout.ts) demonstrates using custom nodes and a mix of flat and [extruded geometry](https://threejs.org/docs/index.html?q=extr#api/en/geometries/ExtrudeGeometry) to create a basic organizational diagram.  The nodes and edges are programmatically added using addNode and addEdge.  `FlowConnectors` is used to organize multiple edges connecting to summary nodes.  `FlowInteraction` is used so the shapes are draggable.
+
+![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/cd083072-df66-4c8b-810f-3ee933c39fac)
+
+The flow diagram is a child of a background plane and set slightly forward to avoid z-fighting.  The default edge line style is set to split to allow breaks for edges that are not aligned.
+
+```js
+const background = new Mesh(new PlaneGeometry(20, 10), new MeshStandardMaterial())
+background.receiveShadow = background.castShadow = true
+scene.add(background)
+
+const flow = new PopoutFlowDiagram({ linestyle: 'split', gridsize: 0.1 })
+background.add(flow);
+flow.position.z = 0.1
+```
+
+The custom PopoutFlowDiagram class creates different nodes spending on the shape.  Popout shape includes additional parameter for controlling the extrude geometry settings.
+
+```js
+type PopoutShapeType = 'circle' | 'stadium'
+
+interface PopoutShape extends FlowNodeParameters {
+  shape: PopoutShapeType
+  extruderadius: number
+  extrudedepth: number
+  extrudecolor: string
+  icon: string
+}
+
+class PopoutFlowDiagram extends FlowDiagram {
+  constructor(options?: FlowDiagramOptions) { super(options) }
+
+  override createNode(node: PopoutShape): FlowNode {
+    if (node.shape == 'circle')
+      return new PopoutCircleNode(this, node)
+    else
+      return new PopoutStadiumNode(this, node)
+  }
+}
+```
+
 
 ## Frames
