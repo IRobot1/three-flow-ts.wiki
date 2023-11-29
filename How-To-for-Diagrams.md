@@ -1,4 +1,4 @@
-#### Save a Diagram to a File
+### Save a Diagram to a File
 ```js
 const flowDiagram = new FlowDiagram()
 scene.add(flowDiagram)
@@ -10,7 +10,7 @@ const exporter = new Exporter()
 exporter.saveJSON(flow.save(), 'diagram')
 ```
 
-#### Load a Diagram from a Server
+### Load a Diagram from a Server
 Use Three.js FileLoader
 ```js
 const flowDiagram = new FlowDiagram()
@@ -25,7 +25,7 @@ fileLoader.load(`assets/diagram.json`, (data) => {
 });
 ```
 
-#### Change the Diagram Snap to Grid Size
+### Change the Diagram Snap to Grid Size
 The snap to grid size is an option when the diagram is create or can be changed at runtime
 ```js
 const flowDiagram = new FlowDiagram({ gridsize: 0.3 })
@@ -34,13 +34,13 @@ scene.add(flowDiagram)
 // or change at runtime
 flowDiagram.gridsize = 0
 ```
-#### Show Snap To Grid Lines
+### Show Snap To Grid Lines
 > TODO: add plane behind diagram mesh with custom shader
 
-#### Show Snap To Grid Dots
+### Show Snap To Grid Dots
 > TODO: add plane behind diagram mesh with custom shader
 
-#### Customize the Materials used by Nodes or Connectors
+### Customize the Materials used by Nodes or Connectors
 When a node or connector needs a material, a flow diagram requests a Mesh material.  Override a flow diagram createMaterial method.  
 ```js
 class CustomFlowDiagram extends FlowDiagram {
@@ -66,7 +66,7 @@ flowDiagram.createMeshMaterial = (purpose: string, color: number | string): Mate
 // all meshes will now use MeshStandardMaterial
 ```
 
-#### Customize the Materials used by Edges
+### Customize the Materials used by Edges
 When an edge is rendered using a line, a flow diagram requests a line material.  To provide a custom line material, override the createLineMaterial method for your flow diagram.
 ```js
 class CustomFlowDiagram extends FlowDiagram {
@@ -94,7 +94,7 @@ flowDiagram.createLineMaterial = (purpose: string, color: number | string): Mate
 
 When an edge is rendered using geometry, override the createMeshMaterial method.
 
-#### Share Materials 
+### Share Materials 
 Flow diagrams material requests include a purpose and color.  When two meshes have the same purpose and color, the material is shared.  To prevent this, override getMaterial and provide a unique purpose. 
 
 ```js
@@ -107,5 +107,5 @@ Flow diagrams material requests include a purpose and color.  When two meshes ha
 ```
 > Note that its not a good practice to create hundreds of material instances for the same color.  Try to use sharing when possible to improve render performance.
 
-#### Add Custom Events to a Diagram
+### Add Custom Events to a Diagram
 Use custom EventDispatcher types in your derived types to add custom event to a diagram
