@@ -34,12 +34,6 @@ scene.add(flowDiagram)
 // or change at runtime
 flowDiagram.gridsize = 0
 ```
-### Show Snap To Grid Lines
-> TODO: add plane behind diagram mesh with custom shader
-
-### Show Snap To Grid Dots
-> TODO: add plane behind diagram mesh with custom shader
-
 ### Customize the Materials used by Nodes or Connectors
 When a node or connector needs a material, a flow diagram requests a Mesh material.  Override a flow diagram createMaterial method.  
 ```js
@@ -133,3 +127,10 @@ loader.load("assets/gentilis_regular.typeface.json", (font) => {
 // use the gentilis for labels in this node
 flowDiagram.addNode({ id: '4', x: -2, y: 1.5, color: 'blue', label: { text: 'Title4', font: 'gentilis', color: 'white' } })
 ```
+
+### Show Snap To Grid Lines
+> TODO: add plane behind diagram mesh with custom shader
+
+### Show Snap To Grid Dots
+> TODO: add plane behind diagram mesh with custom shader
+
