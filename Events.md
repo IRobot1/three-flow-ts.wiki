@@ -60,6 +60,7 @@ export const FlowEventType = {
   DRAGGABLE_CHANGED: 'draggable_changed',
   SCALABLE_CHANGED: 'scalable_changed',
   RESIZABLE_CHANGED: 'resizable_changed',
+  SELECTABLE_CHANGED: 'selectable_changed',
   HIDDEN_CHANGED: 'hidden_changed',
 }
 ```
@@ -79,5 +80,6 @@ export const FlowEventType = {
 | FlowEventType.DRAGGABLE_CHANGED | Fired on node when draggable is changed |  None |
 | FlowEventType.SCALABLE_CHANGED | Fired on node when scalable is changed |  None |
 | FlowEventType.RESIZABLE_CHANGED | Fired on node when resizable is changed |  None |
+| FlowEventType.SELECTABLE_CHANGED | Fired on node when selectable is changed | None |
 | FlowEventType.HIDDEN_CHANGED | Fired on node or edge when hidden is changed |  None |
 
