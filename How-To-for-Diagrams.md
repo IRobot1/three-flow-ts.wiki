@@ -38,8 +38,9 @@ flowDiagram.gridsize = 0
 When a node or connector needs a material, a flow diagram requests a Mesh material.  Override a flow diagram createMaterial method.  
 ```js
 class CustomFlowDiagram extends FlowDiagram {
-  override createMeshMaterial(purpose: string, color: ColorRepresentation): Material {
-    return new MeshStandardMaterial({ color, side: purpose == 'arrow' ? DoubleSide : FrontSide });
+  override createMeshMaterial(purpose: string, parameters: MaterialParameters): Material {
+    parameters.side = purpose == 'arrow' ? DoubleSide : FrontSide
+    return new MeshStandardMaterial(parameters);
   }
 }
 const flowDiagram = new CustomFlowDiagram()
@@ -53,8 +54,9 @@ Another approach is override the method directly without creating a custom class
 const flowDiagram = new FlowDiagram()
 scene.add(flowDiagram)
 
-flowDiagram.createMeshMaterial = (purpose: string, color: ColorRepresentation): Material => {
-  return new MeshStandardMaterial({ color, side: purpose == 'arrow' ? DoubleSide : FrontSide });
+flowDiagram.createMeshMaterial = (purpose: string, parameters: MaterialParameters): Material => {
+    parameters.side = purpose == 'arrow' ? DoubleSide : FrontSide
+    return new MeshStandardMaterial(parameters);
 }
 
 // all meshes will now use MeshStandardMaterial
@@ -64,8 +66,8 @@ flowDiagram.createMeshMaterial = (purpose: string, color: ColorRepresentation): 
 When an edge is rendered using a line, a flow diagram requests a line material.  To provide a custom line material, override the createLineMaterial method for your flow diagram.
 ```js
 class CustomFlowDiagram extends FlowDiagram {
-  override createLineMaterial(purpose: string, color: ColorRepresentation): Material {
-    return new CustomLineMaterial({ color });
+  override createLineMaterial(purpose: string, parameters: MaterialParameters): Material {
+    return new CustomLineMaterial(parameters);
   }
 }
 const flowDiagram = new CustomFlowDiagram()
@@ -79,8 +81,8 @@ Another approach is override the method directly without creating a custom class
 const flowDiagram = new FlowDiagram()
 scene.add(flowDiagram)
 
-flowDiagram.createLineMaterial = (purpose: string, color: ColorRepresentation): Material => {
-  return new CustomLineMaterial({ color });
+flowDiagram.createLineMaterial = (purpose: string, parameters: MaterialParameters): Material => {
+  return new CustomLineMaterial(parameters);
 }
 
 // all edges will now use CustomLineMaterial
@@ -94,9 +96,9 @@ Flow diagrams material requests include a purpose and color.  When two meshes ha
 ```js
   let instance = 0
   let getMaterialOld = flowDiagram.getMaterial // original method
-  flowDiagram.getMaterial = (type: FlowMaterialType, purpose: string, color: ColorRepresentation): Material => {
+  flowDiagram.getMaterial = (type: FlowMaterialType, purpose: string, parameters: MaterialParameters): Material => {
     if (purpose == 'custom') purpose = `purpose${instance++}`
-    return getMaterialOld(type, purpose, color)
+    return getMaterialOld(type, purpose, parameters)
   }
 ```
 > Note that its not a good practice to create hundreds of material instances for the same color.  Try to use sharing when possible to improve render performance.
