@@ -197,12 +197,12 @@
     - `id` (_string_): The ID of the edge to check.
   - **Returns**: _FlowEdge | undefined_ - The edge if found, otherwise undefined.
 
-- **getMaterial(type: FlowMaterialType, purpose: string, color: ColorRepresentation): Material**
+- **getMaterial(type: FlowMaterialType, purpose: string, parameters: MaterialParameters): Material**
   - **Description**: Retrieves a material based on type, purpose, and color.
   - **Parameters**: 
     - `type` (_FlowMaterialType_): The type of material (line or geometry).
     - `purpose` (_string_): The purpose of the material.
-    - `color` (_ColorRepresentation_): The color of the material.
+    - `material` (_MaterialParameters_): The color of the material.
   - **Returns**: _Material_ - The retrieved material.
   - **Example**:
     ```javascript
@@ -221,42 +221,42 @@
   - **Returns**: `void`
 
 #### Override Methods
-- **createLineMaterial(purpose: string, color: ColorRepresentation): Material**
+- **createLineMaterial(purpose: string, parameters: LineBasicMaterialParameters): Material**
   - **Description**: Override to create a new line material based on the purpose and color.
   - **Parameters**: 
     - `purpose` (_string_): The purpose of the material.
-    - `color` (_ColorRepresentation_): The color for the material.
+    - `material` (_LineBasicMaterialParameters_): The color for the material.
   - **Returns**: _Material_ - The newly created line material.
   - **Example**:
     ```javascript
     class CustomFlowDiagram extends FlowDiagram {
-      override createLineMaterial(purpose: string, color: number | string): Material {
-        return new CustomLineBasicMaterial({ color });
+      override createLineMaterial(purpose: string, parameters: LineBasicMaterialParameters): Material {
+        return new CustomLineBasicMaterial(material);
       }   
     }
 
     // or
-    flow.createLineMaterial = (purpose: string, color: ColorRepresentation): Material => {
-      return new CustomLineBasicMaterial({ color });
+    flow.createLineMaterial = (purpose: string, parameters: MeshBasicMaterialParameters): Material => {
+      return new CustomLineBasicMaterial(parameters);
     }
     ```
 
-- **createMeshMaterial(purpose: string, color: ColorRepresentation): Material**
+- **createMeshMaterial(purpose: string, parameters: MaterialParameters): Material**
   - **Description**: Creates a new mesh material based on the purpose and color.
   - **Parameters**: 
     - `purpose` (_string_): The purpose of the material.
-    - `color` (_ColorRepresentation_): The color for the material.
+    - `material` (_MaterialParameters_): The color for the material.
   - **Returns**: _Material_ - The newly created mesh material.
   - **Example**:
     ```javascript
     class CustomFlowDiagram extends FlowDiagram {
-      override createMeshMaterial(purpose: string, color: number | string): Material {
-        return new MeshStandardMaterial({ color, opacity: 0.99 });
+      override createMeshMaterial(purpose: string, parameters: MaterialParameters): Material {
+        return new MeshStandardMaterial(parameters);
       }
     }
     // or
-    flow.createMeshMaterial = (purpose: string, color: ColorRepresentation): Material => {
-      return new MeshStandardMaterial({ color, opacity: 0.99 });
+    flow.createMeshMaterial = (purpose: string, parameters: MeshStandardMaterialParameters): Material => {
+      return new MeshStandardMaterial(parameters);
     }
 
     ```
