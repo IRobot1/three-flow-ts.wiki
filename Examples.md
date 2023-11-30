@@ -16,8 +16,9 @@ class ProcessFlowDiagram extends FlowDiagram {
 
   constructor(options?: FlowDiagramOptions) { super(options) }
 
-  override createMeshMaterial(purpose: string, color: ColorRepresentation): Material {
-    return new MeshStandardMaterial({ color, side: DoubleSide });
+  override createMeshMaterial(purpose: string, parameters: MeshBasicMaterialParameters): Material {
+    parameters.side = DoubleSide
+    return new MeshStandardMaterial(parameters);
   }
 
   override createLabel(label: FlowLabelParameters): FlowLabel {
