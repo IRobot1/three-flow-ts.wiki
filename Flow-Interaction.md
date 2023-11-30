@@ -12,6 +12,19 @@
     const flowDiagram = new FlowDiagram();
     const flowInteraction = new FlowInteraction(flowDiagram, webGLRenderer, camera);
     ```
+#### Properties
+- **draggable**
+  - **Type**: `boolean`
+  - **Description**: Enable or disables draggable for all nodes in the diagram
+- **selectable**
+  - **Type**: `boolean`
+  - **Description**: Enable or disables selectable for all nodes in the diagram
+- **resizable**
+  - **Type**: `boolean`
+  - **Description**: Enable or disables resizable for all nodes in the diagram
+- **scalable**
+  - **Type**: `boolean`
+  - **Description**: Enable or disables scalable for all nodes in the diagram
 
 #### Public Methods
 - **dispose()**
