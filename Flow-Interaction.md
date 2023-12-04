@@ -35,3 +35,27 @@
     flowInteraction.dispose();
     ```
 
+#### Events
+- **FlowEventType.NODE_ADDED**
+  - **Description**: Fired when a new node is added.
+
+- **FlowEventType.NODE_SELECTED**
+  - **Description**: Fired when user clicks on a node, then later off a node.
+
+- **FlowEventType.NODE_REMOVED**
+  - **Description**: Fired when a node is removed.
+
+- **FlowEventType.DRAGGABLE_CHANGED**
+  - **Description**: Fired when draggable is changed.
+
+- **FlowEventType.RESIZABLE_CHANGED**
+  - **Description**: Fired when resizable is changed.
+
+- **FlowEventType.SELECTABLE_CHANGED**
+  - **Description**: Fired when selectable is changed.
+
+- **FlowEventType.SCALABLE_CHANGED**
+  - **Description**: Fired when scalable is changed.
+
+- **FlowEventType.DISPOSE**
+  - **Description**: Fired when flow interaction is disposed.
