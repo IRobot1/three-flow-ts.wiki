@@ -51,6 +51,7 @@ export const FlowEventType = {
   DRAGGED: 'dragged',
   NODE_ADDED: 'node_added',
   NODE_REMOVED: 'node_removed',
+  NODE_SELECTED: 'node_selected',
   EDGE_ADDED: 'edge_added',
   EDGE_REMOVED: 'edge_removed',
   ACTIVE_CHANGED: 'active_changed',
@@ -71,6 +72,7 @@ export const FlowEventType = {
 | FlowEventType.DRAGGED | Fire when a nodes position changes |  None |
 | FlowEventType.NODE_ADDED | Fired on diagram when a node is added |  node:FlowNode |
 | FlowEventType.NODE_REMOVED | Fired on diagram when a node is removed |  node:FlowNode|
+| FlowEventType.NODE_SELECTED | Fired on diagram when a node is clicked or missed (node set to undefined) | node:FlowNode |
 | FlowEventType.EDGE_ADDED | Fired on diagram when a edge is added |  edge:FlowEdge |
 | FlowEventType.EDGE_REMOVED | Fired on diagram when an edge is removed |  edge:FlowEdge |
 | FlowEventType.ACTIVE_CHANGED | Fired on diagram when a node is selected or deselected |  None |
