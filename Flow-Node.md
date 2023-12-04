@@ -74,6 +74,22 @@
     }
     ```
 
+- **resizeGeometry()**
+  - **Description**: Called by the base class when geometry is resized.  Allows derived classes to resize based on new width and height.
+  - **Returns**: `void`
+  - **Usage**:
+    ```javascript
+    this.resizeGeometry = () => {
+      mesh.geometry = this.bannerGeometry(bannerheight, bannerdentsize)
+      mesh.position.set(0, (-this.height + bannerheight) / 2, 0.001)
+
+      if (subtitle.wrapwidth != this.width - 0.2) {
+        subtitle.wrapwidth = this.width - 0.2
+        subtitle.updateLabel()
+      }
+    }
+    ```
+
 - **dispose()**
   - **Description**: Disposes of the node, freeing up resources and Fires `FlowEventType.DISPOSE` event
   - **Returns**: `void`
