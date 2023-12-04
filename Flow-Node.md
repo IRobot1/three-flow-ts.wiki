@@ -21,7 +21,10 @@
 - **height**
   - **Type**: `number`
   - **Description**: Gets or sets the height of the node. The value is clamped between `minheight` and `maxheight`. Fires `FlowEventType.HEIGHT_CHANGED` event
-- **color**
+- **lockaspectratio**
+  - **Type**: `boolean`
+  - **Description**: When true, resizing objects with same width and height (like circles and squares) works correctly.
+ **color**
   - **Type**: `ColorRepresentation`
   - **Description**: Gets or sets the color of the node.
 - **resizable**
