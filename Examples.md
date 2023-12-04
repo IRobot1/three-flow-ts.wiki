@@ -187,5 +187,169 @@ class PopoutCircleNode extends FlowNode {
 
 ```
 
-
 ## Frames
+The [frames example](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/franes.ts) demonstrates using custom nodes with transparent backgrounds, textures and a 3D animated model. 
+
+![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/1d95dcc2-a5f2-48c7-b05e-b7dcd0c536fe)
+
+The frame around each node is created by drawing a rounded rectangle shape, then using a slightly smaller copy to create a hole inside it.
+
+```javascript
+private addBorder(): BufferGeometry {
+  // add a border around node
+  const shape = this.rectangularShape(this.width, this.height, 0.1)
+
+  const points = shape.getPoints();
+  points.forEach(item => item.multiplyScalar(0.95))
+
+  // draw the hole
+  const holePath = new Shape(points.reverse())
+
+  // add hole to shape
+  shape.holes.push(holePath);
+  return new ShapeGeometry(shape);
+}
+```
+Since a frame has no geometry in the center, it can only be dragged or selected when over the frame.  To work around this, so clicking anywhere inside support selecting and dragging, the basic plane mesh created by the library is made completely transparent.
+
+```javascript
+    const material = this.material as MeshBasicMaterial
+    material.transparent = true
+    material.opacity = 0
+```
+
+The model node is a basic torus knot geometry with a timer to rotate it.
+```javascript
+class MeshFrameNode extends FramesNode {
+  constructor(diagram: FramesFlowDiagram, parameters: FrameShape) {
+    super(diagram, parameters)
+
+    const geometry = new TorusKnotGeometry(10, 3, 100, 16);
+    const material = new MeshBasicMaterial({ color: 'purple' });
+    const torusKnot = new Mesh(geometry, material);
+    torusKnot.scale.setScalar(0.02)
+    this.add(torusKnot);
+
+    setInterval(() => {
+      torusKnot.rotation.y += 0.03
+    }, 1000 / 30)
+  }
+}
+```
+
+## Podium Timeline
+The [podium timeline example](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/podium.ts) demonstrates using custom nodes with labels inside semi-transparent geometry. 
+
+![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/40c5bca8-97a5-4bf9-a38e-99e6e73cf33b)
+
+The transparent sphere sets depthWrite to false in the material to allow the inside to be visible at all angles.
+
+```javascript
+// partial transparent sphere
+const sphere = new Mesh()
+sphere.material = diagram.getMaterial('geometry', 'sphere',
+  <MeshBasicMaterialParameters>{
+    color: '#FFD301', transparent: true, opacity: 0.3, depthWrite: false
+  })
+sphere.position.set(0, 0, 0.55)
+sphere.castShadow = true
+this.add(sphere)
+```
+
+## Banner
+The [banner example](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/banner.ts) demonstrates using custom nodes that create a child node and edge.  For this to work, the node must finish being created before the child node and edge can be added.  A simple way to delay is to create inside an requestAnimationFrame.  This results in a single frame (1/60th of a second) delay.
+
+![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/ed3cc25e-47cc-431a-ab9b-7ef7324fe254)
+
+```javascript
+requestAnimationFrame(() => {
+
+  const from = parameters.connectors![0].id
+  const pin = from + '-pin'
+
+  const nodeparams = <FlowNodeParameters>{
+    id: pin, x: parameters.x, y: -this.height / 2 - 0.5,
+    width: 0.3, height: 0.3, lockaspectratio: true,
+    connectors: [
+      { id: pin + '-top', anchor: 'top', hidden: true },
+    ]
+  }
+  const node = diagram.addNode(nodeparams)
+  node.material = bannermaterial
+  node.material.side = DoubleSide
+
+  const edgeparams = <FlowEdgeParameters>{
+    from: parameters.id, to: pin,
+    fromconnector: from, toconnector: pin + '-top',
+    material: { color: 'black' }
+  }
+
+diagram.addEdge(edgeparams)
+})
+```
+
+The resizeGeometry override is also used to update the geometry and positions of child meshes when the nodes width or height changes
+
+```javascript
+this.resizeGeometry = () => {
+  mesh1.geometry = new PlaneGeometry(this.width, titleborderheight)
+  mesh1.position.set(0, (this.height - titleborderheight) / 2, 0.001)
+
+  mesh2.geometry = this.bannerGeometry(bannerheight, bannerdentsize)
+  mesh2.position.set(0, (-this.height + bannerheight) / 2, 0.001)
+
+  if (subtitle.wrapwidth != this.width - 0.2) {
+    subtitle.wrapwidth = this.width - 0.2
+    subtitle.updateLabel()
+  }
+}
+
+```
+
+## Live Data
+The [live data example](https://github.com/IRobot1/three-flow-ts/blob/master/src/examples/live-data/computer-netowkr.ts) shows a diagram of hardware resources connected in a network and their current status. It demonstrates updating data inside each node based on external data changing.
+
+![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/46c93f29-ea31-4a21-8daa-bf7ca6d6da03)
+
+A simple timer is used to simulate random data changes within ranges reasonable for each metric.  A message is dispatched to each node to notify new data is available.
+
+```javascript
+setInterval(() => {
+  flow.allNodes.forEach(node => {
+    const parameters = node.node as ComputerParameters
+
+    // Randomly decide if each attribute should be updated
+    if (parameters.cpu_usage != undefined && Math.random() > 0.5) {
+      parameters.cpu_usage = MathUtils.clamp(parameters.cpu_usage! + Math.floor(-10 + Math.random() * 20), 0, 100)
+    }
+    if (parameters.memory_usage != undefined && Math.random() > 0.5) {
+      parameters.memory_usage = MathUtils.clamp(parameters.memory_usage! + Math.floor(-20 + Math.random() * 40), 1, 8192)
+    }
+    if (parameters.disk_usage != undefined && Math.random() > 0.5) {
+      parameters.disk_usage = MathUtils.clamp(parameters.disk_usage! + Math.floor(-0.1 + Math.random() * 0.2), 0, 128)
+    }
+
+    node.dispatchEvent<any>({ type: 'update-data' })
+  })
+}, 5000);
+
+```
+
+Each node listens for this message and updates the text when its displayed and has changed
+
+```javascript
+this.addEventListener('update-data', () => {
+  if (cpu_label && parameters.cpu_usage != last_cpu_usage) {
+    cpu_label.text = `CPU: ${parameters.cpu_usage}%`
+    last_cpu_usage = parameters.cpu_usage
+  }
+  if (memory_label && parameters.memory_usage != last_memory_usage) {
+    memory_label.text = `Memory: ${parameters.memory_usage} MB`;
+    last_memory_usage = parameters.memory_usage
+  }
+  if (disk_label && parameters.disk_usage != last_disk_usage) {
+    disk_label.text = `Disk: ${parameters.disk_usage} GB`;
+    last_disk_usage = parameters.disk_usage
+  }
+})
+```
