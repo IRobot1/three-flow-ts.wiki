@@ -11,3 +11,5 @@
 [Reference](https://github.com/IRobot1/three-flow-ts/wiki/Reference) - detailed documentation on parameters, classes and events
 
 [Roadmap](https://github.com/IRobot1/three-flow-ts/wiki/Roadmap) - changes and features being planned
+
+[Inspircation](https://github.com/IRobot1/three-flow-ts/wiki/Inspiraton) - original inspiration for current and future examples
