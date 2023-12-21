@@ -16,6 +16,7 @@ The original idea came after seeing [this image](https://www.shutterstock.com/im
 
 ## Banner
 Still looking for link to original image
+
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/7587ffb5-a5d2-4bcd-868f-67275f3366e2)
 
 ## Mind Map
@@ -23,6 +24,7 @@ This one came from [React Flow Mind Map Tutorial](https://reactflow.dev/learn/tu
 
 ## Hyper Flow
 Still looking for link to original image
+
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/b0412c03-eeda-4da9-97a3-30cec6d64560)
 
 
