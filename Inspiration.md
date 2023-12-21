@@ -1,5 +1,5 @@
 [Inspiration for Working Examples](https://github.com/IRobot1/three-flow-ts/wiki/Working-Inspiraton)
 
-[Future Inspiration Imagary](https://github.com/IRobot1/three-flow-ts/wiki/Inspiraton-Imagary)
+[Future Inspiration Imagery](https://github.com/IRobot1/three-flow-ts/wiki/Inspiraton-Imagary)
 
 
