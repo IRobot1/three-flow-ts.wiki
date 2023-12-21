@@ -9,6 +9,7 @@ Here's some imagery to inspire future efforts to create working examples
 A basic recipe diagram illustrates how ingredients are combined and processed in a series of steps to create a potion.
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/9c256bc6-2224-430d-8170-ea098145f57c)
 
+Navigation Portals above the galactic plane
 ![image](https://github.com/IRobot1/three-flow-ts/assets/25032599/9742dc97-44da-43a4-97a6-afd5ab4ebbca)
 
 ## Art
