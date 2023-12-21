@@ -31,5 +31,5 @@ Still looking for link to original image
 ## Designer
 [Another](https://www.istockphoto.com/photo/business-process-and-workflow-automation-with-flowchart-hand-holding-wooden-cube-gm1357603348-431458368?phrase=flowchart) from iStockPhoto.  This was the second effort at creating a designer and was the first demonstration of interactively adding and removing edges between connectors and dragging to create a new node.
 
-## Alchemist
+## Alchemist Recipe
 Coming next
