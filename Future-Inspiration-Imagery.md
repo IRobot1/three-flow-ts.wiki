@@ -1,0 +1,1 @@
+Here's some imagery to inspire creation of future examples
