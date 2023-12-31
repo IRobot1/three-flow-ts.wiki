@@ -6,11 +6,11 @@ Flow Diagram extends Object3D. Think of a flow diagram as a flat plane in which 
 
 Flow Node extends Mesh.  Nodes represent the shape of the data you want to visualize.  The default shape is a boring square plane.  However, its expected you want to override to show more visually pleasing shapes or models. 
 
-Flow Edge extends Mesh.  Edges represent the relationship between data.  The default shape is a simple line.  However, you can override to use an extruded shape or tube geometry.  Edges connect between centers of two nodes.  Four line styles are supported for edges; straight, offset, spline and split (or step).
+Flow Edge extends Mesh.  Edges represent the relationship between data.  The default shape is a simple fat line.  However, you can override to use an extruded shape or tube geometry.  Edges connect between centers of two nodes.  Three line styles are supported for edges; straight, step or Bezier.
 
 Flow Route extends Mesh.  Instead of having multiple edges converge behind a node, its sometimes better to visualize this common point outside of the node.  Routes allow multiple edges to meet at a single point for cleaner visualization.  See Blender or Unreal Engine for examples.
 
-Flow Label extends Object3D.  Labels represent text that can be shown in nodes and edges.  The default uses threejs [Text Geometry](https://threejs.org/docs/index.html?q=textg#examples/en/geometries/TextGeometry). However, this requires loading a font and registering with flow diagram in order to see the text.  A better alternative is to override the default to use [Troika Three Text](https://protectwise.github.io/troika/troika-three-text/).  The examples includes an full implementation of a Troika Flow Label.  Troika labels also support showing [Google Material Icons](https://fonts.google.com/icons) by setting the label text to the name of the icon.
+Flow Label extends Object3D.  Labels represent text that can be shown in nodes and edges.  The default uses threejs [Text Geometry](https://threejs.org/docs/index.html?q=textg#examples/en/geometries/TextGeometry). However, this requires loading a font and registering with flow diagram in order to see the text.  
 
 Flow diagram supports line and basic materials by default.  By naming materials, its possible for nodes and edges to share a single material instance.  The default can be overridden to support other material types such as Phong, Standard or Physical.
 
